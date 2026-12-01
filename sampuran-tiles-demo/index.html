@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sampuran Tile &amp; Bathware — Room Studio concept</title>
+<meta name="description" content="Independent concept preview: a room-first tile selector for Sampuran Tile &amp; Bathware, SCO 38-39, Sector 38, Chandigarh Road, Ludhiana.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bone:#F5F0E7; --paper:#FBF8F2; --ink:#1D1A16; --ink-soft:#4A443B;
+    --clay:#A9502E; --clay-deep:#8A3D22; --sage:#6E7A5F; --line:#DED5C6;
+    --radius:18px;
+    --f-display:"Fraunces",Georgia,serif;
+    --f-text:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bone);color:var(--ink);font-family:var(--f-text);font-size:16px;line-height:1.6;overflow-wrap:break-word}
+  h1,h2,h3{margin:0;font-family:var(--f-display);font-weight:400;line-height:1.06;letter-spacing:-.015em}
+  p{margin:0}
+  a{color:inherit}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .w{width:100%;max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--clay)}
+
+  /* header */
+  .hdr{position:sticky;top:0;z-index:40;background:rgba(245,240,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .hdr__i{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}
+  .brand{display:flex;align-items:baseline;gap:8px;min-width:0}
+  .brand b{font-family:var(--f-display);font-size:clamp(17px,4.6vw,20px);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .brand span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
+  .hdr a.call{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:var(--ink);color:var(--bone);padding:10px 14px;border-radius:999px;font-size:13px;font-weight:600}
+  .hdr a.call:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+
+  /* hero */
+  .hero{padding:clamp(34px,7vw,74px) 0 clamp(26px,5vw,48px)}
+  .hero h1{font-size:clamp(33px,9.2vw,62px);max-width:16ch;margin:14px 0 18px}
+  .hero h1 em{font-style:italic;color:var(--clay)}
+  .hero p.lede{max-width:52ch;color:var(--ink-soft);font-size:clamp(15px,3.9vw,18px)}
+  .hero__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:14.5px;text-decoration:none;transition:transform .18s ease,background .18s ease}
+  .btn--solid{background:var(--clay);color:#fff}
+  .btn--ghost{border-color:var(--ink);background:transparent}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:clamp(26px,5vw,44px)}
+  .facts div{background:var(--paper);padding:14px 12px}
+  .facts b{display:block;font-family:var(--f-display);font-size:clamp(19px,5vw,26px);line-height:1.1}
+  .facts span{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);margin-top:5px}
+
+  /* studio */
+  .studio{padding:clamp(30px,6vw,56px) 0}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:20px}
+  .sec-head h2{font-size:clamp(25px,6.4vw,40px);max-width:22ch}
+  .sec-head p{color:var(--ink-soft);font-size:14px;max-width:34ch}
+  .studio__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(14px,3.4vw,22px)}
+  @media(min-width:860px){.studio__grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;padding:26px}}
+
+  .scene{position:relative;overflow:hidden;border-radius:12px;background:#E9E2D6;aspect-ratio:4/3;--tile-a:#E7DCC8;--tile-b:#DCCFB6;--grout:#CFC2AC;--tw:51px;--th:51px;--sheen:.1}
+  .scene__wall{position:absolute;inset:0 0 42% 0;background:linear-gradient(180deg,#EDE6DA,#E3DACC)}
+  .scene__band{position:absolute;inset:auto 0 42% 0;height:26%;background-image:
+      linear-gradient(90deg,var(--grout) 0 1.5px,transparent 1.5px),
+      linear-gradient(180deg,var(--grout) 0 1.5px,transparent 1.5px),
+      linear-gradient(140deg,var(--tile-a),var(--tile-b));
+    background-size:calc(var(--tw)*.7) calc(var(--th)*.7),calc(var(--tw)*.7) calc(var(--th)*.7),100% 100%;opacity:.96}
+  .scene__floor{position:absolute;inset:58% 0 0 0;clip-path:polygon(6% 0,94% 0,100% 100%,0 100%);background-image:
+      linear-gradient(90deg,var(--grout) 0 1.5px,transparent 1.5px),
+      linear-gradient(180deg,var(--grout) 0 1.5px,transparent 1.5px),
+      linear-gradient(160deg,var(--tile-a),var(--tile-b));
+    background-size:var(--tw) var(--th),var(--tw) var(--th),100% 100%}
+  .scene__sheen{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,var(--sheen)) 0 34%,transparent 34% 100%);pointer-events:none}
+  .scene__obj{position:absolute;left:0;right:0;bottom:41%;display:flex;justify-content:center;pointer-events:none}
+  .scene__obj svg{width:min(46%,220px);height:auto;opacity:.9}
+  .scene__tag{position:absolute;left:10px;top:10px;background:rgba(29,26,22,.82);color:#F5F0E7;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
+  .scene__scale{position:absolute;right:10px;bottom:10px;background:rgba(251,248,242,.9);border:1px solid rgba(29,26,22,.14);border-radius:8px;padding:4px 8px;font-size:10.5px;letter-spacing:.04em;color:var(--ink-soft)}
+
+  .ctrl{display:grid;gap:14px;align-content:start}
+  .grp{border:0;margin:0;padding:0;min-width:0}
+  .grp legend{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);padding:0 0 7px}
+  .opts{display:flex;flex-wrap:wrap;gap:6px}
+  .opt{position:relative}
+  .opt input{position:absolute;opacity:0;width:1px;height:1px}
+  .opt label{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;font-weight:600;background:var(--bone);transition:background .15s,border-color .15s,color .15s;white-space:nowrap}
+  .opt input:checked+label{background:var(--ink);border-color:var(--ink);color:var(--bone)}
+  .opt input:focus-visible+label{outline:2px solid var(--clay);outline-offset:2px}
+  .calc{background:var(--bone);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .calc label{display:block;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);margin-bottom:6px}
+  .calc input{width:100%;max-width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);font:inherit;font-size:15px;color:var(--ink)}
+  .calc input:focus{outline:2px solid var(--clay);outline-offset:1px}
+  .calc .out{margin-top:12px;font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+  .calc .out b{color:var(--ink);font-size:16px}
+  .note{font-size:11.5px;color:var(--ink-soft);line-height:1.5;margin-top:10px}
+
+  /* range */
+  .range{padding:clamp(28px,6vw,56px) 0;border-top:1px solid var(--line)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+  .chips span{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600}
+  .brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:26px}
+  .brands div{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--paper)}
+  .brands b{font-family:var(--f-display);font-size:19px}
+  .brands p{font-size:12.5px;color:var(--ink-soft);margin-top:4px}
+
+  /* visit + form */
+  .visit{padding:clamp(28px,6vw,56px) 0;border-top:1px solid var(--line)}
+  .visit__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+  @media(min-width:860px){.visit__grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:26px}}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,4vw,26px)}
+  .card h3{font-size:clamp(20px,5vw,26px);margin-bottom:12px}
+  .kv{display:grid;gap:10px;font-size:14px}
+  .kv div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;align-items:baseline}
+  .kv dt,.kv .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+  .kv a{text-decoration:none;border-bottom:1px solid var(--line)}
+  .kv a:hover{border-color:var(--clay)}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);margin-bottom:5px}
+  .field input,.field textarea,.field select{width:100%;max-width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bone);font:inherit;font-size:15px;color:var(--ink)}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--clay);outline-offset:1px}
+  .field.bad input,.field.bad textarea{border-color:#B23A2A;background:#FBEDEA}
+  .err{color:#B23A2A;font-size:12px;margin-top:4px;display:none}
+  .field.bad .err{display:block}
+  .prev{margin-top:12px;background:var(--bone);border:1px dashed var(--line);border-radius:10px;padding:12px;font-size:13px;line-height:1.5;color:var(--ink-soft);white-space:pre-wrap}
+  .foot{padding:clamp(24px,5vw,40px) 0 calc(clamp(70px,14vw,84px) + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#EFE8DC}
+  .foot .w{display:grid;gap:8px}
+  .foot__top{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;font-size:12.5px;color:var(--ink-soft)}
+  .foot p.concept{font-size:11.5px;line-height:1.65;color:var(--ink-soft);max-width:80ch}
+
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(29,26,22,.96);padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
+  .bar__i{max-width:1160px;margin:0 auto;display:flex;gap:8px;align-items:center}
+  .bar a{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 10px;border-radius:10px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar a.one{background:var(--bone);color:var(--ink)}
+  .bar a.two{background:#25D366;color:#0B2E16}
+  .bar a:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+  @media(min-width:860px){.bar{display:none} .foot{padding-bottom:40px}}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="w hdr__i">
+    <div class="brand"><b>Sampuran</b><span>Tile &amp; Bathware</span></div>
+    <a class="call" href="tel:+919815920043">Call showroom</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="w">
+    <p class="eyebrow">Sector 38 · Chandigarh Road · Ludhiana</p>
+    <h1>Pick the tile by standing in the <em>room</em>, not in a catalogue.</h1>
+    <p class="lede">A room studio for Sampuran Tile &amp; Bathware: set the room, the tile size and the tone, see how the surface reads, and get a piece count for your area before you visit.</p>
+    <div class="hero__cta">
+      <a class="btn btn--solid" href="#studio">Open the Room Studio</a>
+      <a class="btn btn--ghost" href="#enquire">Send your room details</a>
+    </div>
+    <div class="facts">
+      <div><b>4.7</b><span>Google rating</span></div>
+      <div><b>97</b><span>Google reviews</span></div>
+      <div><b>1988</b><span>Trading since</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="studio" id="studio">
+  <div class="w">
+    <div class="sec-head">
+      <h2>Room Studio</h2>
+      <p>Illustrative preview only. Shades, veining and grout are confirmed against physical samples at the showroom.</p>
+    </div>
+    <div class="studio__grid">
+      <div class="scene" id="scene" role="img" aria-label="Illustrative room preview with the selected tile applied to floor and wall band">
+        <div class="scene__wall"></div>
+        <div class="scene__band"></div>
+        <div class="scene__floor"></div>
+        <div class="scene__sheen"></div>
+        <div class="scene__obj" id="obj"></div>
+        <span class="scene__tag" id="tag">Living room · 600 × 600</span>
+        <span class="scene__scale" id="scale">1 tile = 600 mm</span>
+      </div>
+
+      <div class="ctrl">
+        <fieldset class="grp">
+          <legend>Room</legend>
+          <div class="opts" id="roomOpts">
+            <div class="opt"><input type="radio" name="room" id="r-living" value="living" checked><label for="r-living">Living</label></div>
+            <div class="opt"><input type="radio" name="room" id="r-kitchen" value="kitchen"><label for="r-kitchen">Kitchen</label></div>
+            <div class="opt"><input type="radio" name="room" id="r-bath" value="bath"><label for="r-bath">Bathroom</label></div>
+            <div class="opt"><input type="radio" name="room" id="r-facade" value="facade"><label for="r-facade">Facade</label></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="grp">
+          <legend>Tile size</legend>
+          <div class="opts" id="sizeOpts">
+            <div class="opt"><input type="radio" name="size" id="s-1" value="600,600" checked><label for="s-1">600 × 600</label></div>
+            <div class="opt"><input type="radio" name="size" id="s-2" value="600,1200"><label for="s-2">600 × 1200</label></div>
+            <div class="opt"><input type="radio" name="size" id="s-3" value="200,300"><label for="s-3">200 × 300</label></div>
+            <div class="opt"><input type="radio" name="size" id="s-4" value="800,800"><label for="s-4">800 × 800</label></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="grp">
+          <legend>Tone and finish</legend>
+          <div class="opts">
+            <div class="opt"><input type="radio" name="tone" id="t-light" value="light" checked><label for="t-light">Light</label></div>
+            <div class="opt"><input type="radio" name="tone" id="t-mid" value="mid"><label for="t-mid">Mid</label></div>
+            <div class="opt"><input type="radio" name="tone" id="t-deep" value="deep"><label for="t-deep">Deep</label></div>
+            <div class="opt"><input type="radio" name="finish" id="f-matte" value="matte" checked><label for="f-matte">Matte</label></div>
+            <div class="opt"><input type="radio" name="finish" id="f-gloss" value="gloss"><label for="f-gloss">Gloss</label></div>
+          </div>
+        </fieldset>
+
+        <div class="calc">
+          <label for="area">Area to cover (sq ft)</label>
+          <input id="area" type="number" inputmode="decimal" min="1" step="1" value="240">
+          <div class="out" id="out" aria-live="polite"></div>
+        </div>
+        <p class="note">Piece count includes 8% cutting wastage. Pack sizes and batch shades are confirmed at the showroom.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="range">
+  <div class="w">
+    <p class="eyebrow">What the showroom carries</p>
+    <h2 style="font-size:clamp(25px,6.4vw,40px);margin-top:10px">Categories on the shelf</h2>
+    <div class="chips">
+      <span>Floor tiles</span><span>Wall tiles</span><span>Kitchen tiles</span><span>Bathroom tiles</span>
+      <span>Elevation tiles</span><span>Roof tiles</span><span>Full body tiles</span><span>Granite</span>
+      <span>Cladding stone slab</span><span>Adhesive</span><span>Grout</span><span>Tile cleaner</span>
+    </div>
+    <div class="brands">
+      <div><b>Somany</b><p>Tiles stocked and displayed at the Sector 38 showroom.</p></div>
+      <div><b>Johnson</b><p>Tiles stocked and displayed at the Sector 38 showroom.</p></div>
+      <div><b>Bathware</b><p>Sanitaryware and bathroom fittings alongside the tile floor.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="enquire">
+  <div class="w">
+    <div class="sec-head">
+      <h2>Send your room details</h2>
+      <p>Fill this in and the showroom gets a WhatsApp message with your room, size and area already written out.</p>
+    </div>
+    <div class="visit__grid">
+      <div class="card">
+        <h3>Visit the showroom</h3>
+        <div class="kv">
+          <div><span class="k">Address</span><span>SCO 38-39, Sector 38, Chandigarh Road, near Rigal Blu Hotel, Ludhiana, Punjab 141003</span></div>
+          <div><span class="k">Phone</span><a href="tel:+919815920043">+91 98159 20043</a></div>
+          <div><span class="k">Instagram</span><a href="https://www.instagram.com/sampurantiles/" rel="noopener nofollow" target="_blank">@sampurantiles</a></div>
+          <div><span class="k">Website</span><a href="https://sampurantiles.in/" rel="noopener nofollow" target="_blank">sampurantiles.in</a></div>
+        </div>
+        <p class="note" style="margin-top:16px">This is an independent concept page, not the showroom's own site. Details above are from the public Google Business listing and sampurantiles.in, checked 1 December 2026.</p>
+      </div>
+
+      <form class="card" id="form" novalidate>
+        <h3>Your room, in one message</h3>
+        <div class="field" id="f-name">
+          <label for="n">Your name</label>
+          <input id="n" name="name" type="text" autocomplete="name" placeholder="Name">
+          <div class="err">Please enter your name.</div>
+        </div>
+        <div class="field" id="f-phone">
+          <label for="p">Phone number</label>
+          <input id="p" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number">
+          <div class="err">Please enter a phone number with at least 10 digits.</div>
+        </div>
+        <div class="field">
+          <label for="c">Area or locality</label>
+          <input id="c" name="area" type="text" autocomplete="address-level2" placeholder="e.g. Sarabha Nagar">
+        </div>
+        <div class="field">
+          <label for="m">Anything else</label>
+          <textarea id="m" name="notes" rows="2" placeholder="Two rooms, want to match an existing floor"></textarea>
+        </div>
+        <button class="btn btn--solid" type="submit" style="width:100%">Build the WhatsApp message</button>
+        <div class="prev" id="prev" aria-live="polite">Your message will appear here, ready to send on WhatsApp.</div>
+        <p class="note">Nothing is sent until you press send inside WhatsApp.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="w">
+    <div class="foot__top">
+      <span><strong>Sampuran Tile &amp; Bathware</strong> · Sector 38, Chandigarh Road, Ludhiana</span>
+      <span>Concept page · 2026</span>
+    </div>
+    <p class="concept">Independent concept. Designed by Arshdeep Singh as an unsolicited design study for Sampuran Tile &amp; Bathware and not the business's official website. Rating, review count, address, phone and the Somany and Johnson brand lines come from the public Google Business listing and sampurantiles.in, checked on 1 December 2026. "Trading since 1988" is taken from the showroom's own published article copy. The Room Studio preview is illustrative: it shows tile scale, tone and grout, not an exact product, and no prices are shown because none are published.</p>
+  </div>
+</footer>
+
+<div class="bar">
+  <div class="bar__i">
+    <a class="one" href="tel:+919815920043">Call</a>
+    <a class="two" href="#enquire">WhatsApp enquiry</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var PHONE="919815920043";
+  var scene=document.getElementById('scene'),out=document.getElementById('out'),
+      tag=document.getElementById('tag'),scale=document.getElementById('scale'),
+      obj=document.getElementById('obj'),area=document.getElementById('area');
+  var TONE={light:{a:'#E9DFCC',b:'#DDD0B7',g:'#CFC2AC'},mid:{a:'#C8B394',b:'#B9A280',g:'#A89579'},deep:{a:'#6E6353',b:'#5D5344',g:'#4B4337'}};
+  var ROOM_LABEL={living:'Living room',kitchen:'Kitchen',bath:'Bathroom',facade:'Facade'};
+  var SVG={
+    living:'<svg viewBox="0 0 200 90" aria-hidden="true"><rect x="16" y="46" width="168" height="26" rx="8" fill="#8E8375"/><rect x="16" y="30" width="34" height="44" rx="9" fill="#7C7264"/><rect x="150" y="30" width="34" height="44" rx="9" fill="#7C7264"/><rect x="60" y="26" width="80" height="30" rx="10" fill="#9A8F80"/></svg>',
+    kitchen:'<svg viewBox="0 0 200 90" aria-hidden="true"><rect x="10" y="52" width="180" height="16" rx="4" fill="#8E8375"/><rect x="10" y="68" width="180" height="18" rx="4" fill="#7C7264"/><rect x="118" y="30" width="64" height="22" rx="4" fill="#9A8F80"/><rect x="24" y="34" width="26" height="18" rx="3" fill="#A79C8C"/></svg>',
+    bath:'<svg viewBox="0 0 200 90" aria-hidden="true"><rect x="26" y="40" width="148" height="34" rx="14" fill="#8E8375"/><rect x="40" y="46" width="120" height="10" rx="5" fill="#B6AC9C"/><rect x="158" y="20" width="6" height="22" rx="3" fill="#7C7264"/></svg>',
+    facade:'<svg viewBox="0 0 200 90" aria-hidden="true"><rect x="30" y="14" width="140" height="72" rx="4" fill="#8E8375"/><rect x="46" y="28" width="34" height="26" rx="2" fill="#CFC4B2"/><rect x="120" y="28" width="34" height="26" rx="2" fill="#CFC4B2"/><rect x="86" y="60" width="28" height="26" rx="2" fill="#B6AC9C"/></svg>'
+  };
+  function val(name){
+    var el=document.querySelector('input[name="'+name+'"]:checked');
+    return el?el.value:'';
+  }
+  function render(){
+    var room=val('room'), size=val('size').split(','), w=+size[0], h=+size[1],
+        tone=TONE[val('tone')]||TONE.light, gloss=val('finish')==='gloss';
+    var px=Math.max(12,Math.round(w*0.085)), py=Math.max(12,Math.round(h*0.085));
+    if(w>h){px=Math.round(px*0.62);}
+    scene.style.setProperty('--tile-a',tone.a);
+    scene.style.setProperty('--tile-b',tone.b);
+    scene.style.setProperty('--grout',tone.g);
+    scene.style.setProperty('--tw',px+'px');
+    scene.style.setProperty('--th',py+'px');
+    scene.style.setProperty('--sheen',gloss?'.34':'.06');
+    scene.setAttribute('aria-label','Illustrative '+room+' preview at '+w+' by '+h+' millimetre tiles, '+val('tone')+' tone, '+val('finish')+' finish');
+    tag.textContent=ROOM_LABEL[room]+' · '+w+' × '+h;
+    scale.textContent='1 tile = '+w+' × '+h+' mm';
+    obj.innerHTML=SVG[room]||SVG.living;
+    compute();
+  }
+  function compute(){
+    var a=parseFloat(area.value);
+    if(!isFinite(a)||a<=0){out.textContent='Enter the area in square feet to get a piece count.';return;}
+    var size=val('size').split(','), w=+size[0], h=+size[1];
+    var tileSqft=(w/1000)*(h/1000)*10.7639;
+    var pieces=Math.ceil(a/tileSqft);
+    var withWaste=Math.ceil(pieces*1.08);
+    out.innerHTML='For <b>'+a.toLocaleString('en-IN')+' sq ft</b> at '+w+' × '+h+' mm: <b>'+withWaste.toLocaleString('en-IN')+' pieces</b> including 8% wastage.';
+  }
+  document.querySelectorAll('input[name="room"],input[name="size"],input[name="tone"],input[name="finish"]').forEach(function(el){
+    el.addEventListener('change',render);
+  });
+  area.addEventListener('input',compute);
+
+  var form=document.getElementById('form'), prev=document.getElementById('prev');
+  function bad(id,on){document.getElementById(id).classList.toggle('bad',on);}
+  function build(){
+    var n=document.getElementById('n').value.trim(),
+        p=document.getElementById('p').value.trim(),
+        c=document.getElementById('c').value.trim(),
+        m=document.getElementById('m').value.trim();
+    var size=val('size').split(','), a=parseFloat(area.value)||0;
+    var tileSqft=(+size[0]/1000)*(+size[1]/1000)*10.7639;
+    var pieces=Math.ceil(a/tileSqft);
+    pieces=Math.ceil(pieces*1.08);
+    var L=[];
+    L.push('Hello Sampuran Tile & Bathware, I would like to discuss tiles for my '+ROOM_LABEL[val('room')].toLowerCase()+'.');
+    L.push('');
+    L.push('Name: '+n);
+    L.push('Phone: '+p);
+    if(c) L.push('Area: '+c);
+    L.push('Tile size: '+size[0]+' x '+size[1]+' mm');
+    L.push('Tone: '+val('tone')+', '+val('finish')+' finish');
+    L.push('Area to cover: '+a+' sq ft');
+    if(pieces>0) L.push('Estimated pieces at this size: '+pieces+' (with 8% wastage)');
+    if(m) L.push('Notes: '+m);
+    L.push('');
+    L.push('Please share the shades you have in this size and a time I can visit the Sector 38 showroom.');
+    return L.join('\n');
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('n').value.trim(),
+        p=document.getElementById('p').value.replace(/\D/g,'');
+    var okN=n.length>1, okP=p.length>=10;
+    bad('f-name',!okN); bad('f-phone',!okP);
+    if(!okN||!okP){prev.textContent='Please fill your name and a phone number with at least 10 digits.';return;}
+    var text=build();
+    prev.textContent=text;
+    window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(text),'_blank','noopener');
+  });
+  ['n','p'].forEach(function(id){
+    document.getElementById(id).addEventListener('input',function(e){
+      document.getElementById(id==='n'?'f-name':'f-phone').classList.remove('bad');
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ashutosh Trading Co. — requirement sheet concept</title>
+<meta name="description" content="Independent concept preview: a tile requirement sheet for Ashutosh Trading Co., Tajpur Road, Jagdishpura, Ludhiana.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1110; --panel:#161B19; --panel-2:#1C2320; --line:#2B3430;
+    --text:#E8E5DC; --muted:#9BA79F; --brass:#C08A4E; --mint:#7FBFA3;
+    --r:16px; --f-d:"Instrument Serif",Georgia,serif; --f-t:"Space Grotesk",system-ui,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-t);font-size:16px;line-height:1.6;overflow-wrap:break-word}
+  h1,h2,h3{margin:0;font-family:var(--f-d);font-weight:400;line-height:1.02;letter-spacing:.005em}
+  p{margin:0}
+  a{color:inherit}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .w{width:100%;max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+  .kick{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--brass)}
+
+  .top{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;background:rgba(14,17,16,.9);backdrop-filter:blur(10px)}
+  .top__i{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
+  .mark{display:flex;align-items:baseline;gap:9px;min-width:0}
+  .mark b{font-family:var(--f-d);font-size:clamp(17px,4.4vw,20px);letter-spacing:.02em;white-space:nowrap}
+  .mark span{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .top a{flex:0 0 auto;text-decoration:none;font-size:12.5px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:9px 13px}
+  .top a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+
+  .hero{padding:clamp(38px,8vw,84px) 0 clamp(24px,5vw,44px)}
+  .hero h1{font-size:clamp(38px,10.5vw,80px);max-width:14ch;margin:16px 0 18px}
+  .hero h1 i{font-style:italic;color:var(--brass)}
+  .hero .lede{max-width:48ch;color:var(--muted);font-size:clamp(15px,3.9vw,17.5px)}
+  .stat{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;align-items:center}
+  .stat b{font-family:var(--f-d);font-size:26px;line-height:1}
+  .stat span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .stat i{width:1px;height:26px;background:var(--line);display:inline-block}
+  .cta{display:inline-flex;align-items:center;gap:8px;margin-top:26px;padding:14px 22px;border-radius:999px;background:var(--brass);color:#151311;text-decoration:none;font-weight:700;font-size:14px}
+  .cta:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+
+  section.block{padding:clamp(30px,6vw,64px) 0;border-top:1px solid var(--line)}
+  .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:22px}
+  .head h2{font-size:clamp(26px,6.6vw,44px);max-width:20ch}
+  .head p{color:var(--muted);font-size:13.5px;max-width:36ch}
+
+  .sheet{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+  @media(min-width:880px){.sheet{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,4vw,24px)}
+
+  .adder{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  @media(min-width:520px){.adder{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}}
+  .fld label{display:block;font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:5px}
+  .fld select,.fld input,.fld textarea{width:100%;max-width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);font:inherit;font-size:15px;appearance:none}
+  .fld select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 20px,calc(100% - 12px) 20px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+  .fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--brass);outline-offset:1px}
+  .add{grid-column:1/-1;display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:13px;border-radius:10px;border:1px dashed var(--line);background:transparent;font-weight:700;font-size:14px;transition:border-color .16s,background .16s}
+  .add:hover{border-color:var(--brass);background:rgba(192,138,78,.08)}
+  .add:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+
+  .rows{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+  .rows li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .rows .nm{font-size:13.5px;font-weight:600;min-width:0}
+  .rows .nm small{display:block;font-weight:400;color:var(--muted);font-size:11.5px;margin-top:2px}
+  .rows .qty{font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .rows button{border:0;background:transparent;color:var(--muted);font-size:16px;line-height:1;padding:6px;border-radius:6px}
+  .rows button:hover{color:#E8837A}
+  .rows button:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
+  .empty{font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:14px;margin-top:16px;text-align:center}
+  .total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  .total b{font-family:var(--f-d);font-size:22px;color:var(--text)}
+
+  .prev{margin-top:12px;background:var(--panel-2);border:1px dashed var(--line);border-radius:10px;padding:12px;font-size:12.5px;line-height:1.55;color:var(--muted);white-space:pre-wrap}
+  .err{color:#E8837A;font-size:11.5px;margin-top:4px;display:none}
+  .fld.bad input{border-color:#E8837A;background:#231816}
+  .fld.bad .err{display:block}
+  .send{width:100%;margin-top:12px;padding:14px;border:0;border-radius:10px;background:var(--mint);color:#0B2019;font-weight:700;font-size:14.5px}
+  .send:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+
+  .steps{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:6px}
+  @media(min-width:720px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .step{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--panel)}
+  .step b{display:block;font-family:var(--f-d);font-size:30px;color:var(--brass);line-height:1}
+  .step h3{font-size:19px;margin:8px 0 6px}
+  .step p{font-size:13px;color:var(--muted)}
+
+  .visit{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  @media(min-width:720px){.visit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .kv{display:grid;gap:12px;font-size:14px}
+  .kv div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;align-items:baseline}
+  .kv .k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .kv a{text-decoration:none;border-bottom:1px solid var(--line)}
+  .kv a:hover{border-color:var(--brass)}
+
+  footer{padding:clamp(24px,5vw,40px) 0 calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#0A0D0C}
+  footer .w{display:grid;gap:10px}
+  footer .top-line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;font-size:12px;color:var(--muted)}
+  footer p{font-size:11.5px;line-height:1.65;color:var(--muted);max-width:82ch}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="w top__i">
+    <div class="mark"><b>Ashutosh Trading Co.</b><span>Tiles · Tajpur Road</span></div>
+    <a href="tel:+919592092842">Call</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="w">
+    <p class="kick">Jagdishpura · Tajpur Road · Ludhiana</p>
+    <h1>Send the whole tile list in <i>one</i> message.</h1>
+    <p class="lede">Build a requirement sheet for your site, add each room with its size and area, and send it to the counter on WhatsApp. No calls, no repeating measurements.</p>
+    <div class="stat">
+      <span><b>4.8</b></span><span>Google rating</span>
+      <i aria-hidden="true"></i>
+      <span><b>26</b></span><span>Google reviews</span>
+    </div>
+    <a class="cta" href="#sheet">Start the sheet</a>
+  </div>
+</section>
+
+<section class="block" id="sheet">
+  <div class="w">
+    <div class="head">
+      <h2>Your requirement sheet</h2>
+      <p>Add one line per space. The sheet adds up the area as you go.</p>
+    </div>
+
+    <div class="sheet">
+      <div class="card">
+        <div class="adder">
+          <div class="fld">
+            <label for="space">Space</label>
+            <select id="space">
+              <option>Floor</option>
+              <option>Wall</option>
+              <option>Bathroom</option>
+              <option>Kitchen</option>
+              <option>Elevation</option>
+              <option>Outdoor / porch</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label for="size">Tile size</label>
+            <select id="size">
+              <option>600 × 600 mm</option>
+              <option>600 × 1200 mm</option>
+              <option>800 × 800 mm</option>
+              <option>300 × 600 mm</option>
+              <option>200 × 300 mm</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label for="area">Area (sq ft)</label>
+            <input id="area" type="number" inputmode="decimal" min="1" step="1" placeholder="e.g. 320">
+          </div>
+          <div class="fld">
+            <label for="finish">Finish</label>
+            <select id="finish">
+              <option>Matte</option>
+              <option>Glossy</option>
+              <option>Rustic</option>
+              <option>Anti-skid</option>
+              <option>Open to advice</option>
+            </select>
+          </div>
+          <button class="add" id="add" type="button">+ Add this line</button>
+        </div>
+
+        <div id="listWrap">
+          <p class="empty" id="empty">No lines yet. Add your first space above.</p>
+          <ul class="rows" id="rows" aria-live="polite"></ul>
+        </div>
+        <div class="total"><span id="cnt">0 lines</span><span>Total area <b id="tot">0 sq ft</b></span></div>
+      </div>
+
+      <form class="card" id="form" novalidate>
+        <h3 style="font-size:22px;margin-bottom:14px">Send it to the counter</h3>
+        <div class="fld" id="f-name" style="margin-bottom:10px">
+          <label for="n">Your name</label>
+          <input id="n" type="text" autocomplete="name" placeholder="Name">
+          <div class="err">Please enter your name.</div>
+        </div>
+        <div class="fld" id="f-phone" style="margin-bottom:10px">
+          <label for="p">Phone</label>
+          <input id="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number">
+          <div class="err">Please enter a phone number with at least 10 digits.</div>
+        </div>
+        <div class="fld" style="margin-bottom:10px">
+          <label for="site">Site or locality</label>
+          <input id="site" type="text" placeholder="e.g. Basti Jodhewal">
+        </div>
+        <div class="fld">
+          <label for="when">When you can visit</label>
+          <select id="when">
+            <option>Any day this week</option>
+            <option>Weekday morning</option>
+            <option>Weekday evening</option>
+            <option>Sunday</option>
+            <option>Send rates first</option>
+          </select>
+        </div>
+        <button class="send" type="submit">Build the WhatsApp message</button>
+        <div class="prev" id="prev" aria-live="polite">Your message appears here, ready for WhatsApp.</div>
+        <p style="font-size:11px;color:var(--muted);margin-top:8px">Nothing is sent until you press send inside WhatsApp. Rates are shared by the counter, not on this page.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="w">
+    <div class="head"><h2>How the sheet works</h2><p>Built for site visits, where the list is long and the phone call is short.</p></div>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Add each space</h3><p>Floor, wall, bathroom, elevation. One line per area with its tile size and square feet.</p></div>
+      <div class="step"><b>02</b><h3>Check the total</h3><p>The sheet adds every line, so the counter sees the full quantity before you arrive.</p></div>
+      <div class="step"><b>03</b><h3>Send on WhatsApp</h3><p>The message arrives written out. The counter replies with available shades and rates.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="visit">
+  <div class="w">
+    <div class="head"><h2>Where to find the shop</h2><p>Retail and wholesale tile supply on Tajpur Road.</p></div>
+    <div class="visit">
+      <div class="card">
+        <div class="kv">
+          <div><span class="k">Address</span><span>Tajpur Road, opposite Dayal Public School, near Tata Indicash ATM, Jagdishpura, Guru Arjan Dev Nagar, Ludhiana, Punjab 141008</span></div>
+          <div><span class="k">Phone</span><a href="tel:+919592092842">+91 95920 92842</a></div>
+          <div><span class="k">Instagram</span><a href="https://www.instagram.com/ashutosh_trading/" rel="noopener nofollow" target="_blank">@ashutosh_trading</a></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:20px;margin-bottom:8px">Bring measurements, not photos</h3>
+        <p style="font-size:13.5px;color:var(--muted)">A room's length and width in feet is enough to work out the area. The sheet keeps every room in one place, so the counter can quote the whole job at once.</p>
+        <a class="cta" href="#sheet" style="margin-top:16px;background:transparent;border:1px solid var(--line);color:var(--text)">Back to the sheet</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <div class="top-line">
+      <span><strong>Ashutosh Trading Co.</strong> · Tajpur Road, Jagdishpura, Ludhiana</span>
+      <span>Concept page · 2026</span>
+    </div>
+    <p>Independent concept. Designed by Arshdeep Singh as an unsolicited design study for Ashutosh Trading Co. and not the business's official website. Rating, review count, address, phone and the Instagram handle come from the public Google Business listing, checked on 1 December 2026. The business has no website on that listing; its website field points to the Instagram profile. No prices, brands or stock are shown on this page because none are published.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var PHONE="919592092842";
+  var rows=[], rowsEl=document.getElementById('rows'), emptyEl=document.getElementById('empty'),
+      totEl=document.getElementById('tot'), cntEl=document.getElementById('cnt'),
+      listWrap=document.getElementById('listWrap');
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function total(){return rows.reduce(function(a,r){return a+(r.area||0);},0);}
+  function draw(){
+    rowsEl.innerHTML='';
+    rows.forEach(function(r,i){
+      var li=document.createElement('li');
+      li.innerHTML='<span class="nm">'+esc(r.space)+' · '+esc(r.size)+'<small>'+esc(r.finish)+' finish</small></span>'+
+        '<span class="qty">'+r.area+' sq ft</span>'+
+        '<button type="button" aria-label="Remove '+esc(r.space)+' line">✕</button>';
+      li.querySelector('button').addEventListener('click',function(){rows.splice(i,1);draw();});
+      rowsEl.appendChild(li);
+    });
+    emptyEl.style.display=rows.length?'none':'block';
+    rowsEl.style.display=rows.length?'grid':'none';
+    totEl.textContent=total().toLocaleString('en-IN')+' sq ft';
+    cntEl.textContent=rows.length+(rows.length===1?' line':' lines');
+  }
+  document.getElementById('add').addEventListener('click',function(){
+    var a=parseFloat(document.getElementById('area').value);
+    if(!isFinite(a)||a<=0){
+      var f=document.getElementById('area').closest('.fld');
+      f.style.border='1px solid #E8837A'; f.style.borderRadius='12px'; f.style.padding='6px';
+      document.getElementById('area').focus();
+      setTimeout(function(){f.style.border='';f.style.padding='';},1600);
+      return;
+    }
+    rows.push({space:document.getElementById('space').value,size:document.getElementById('size').value,
+               finish:document.getElementById('finish').value,area:Math.round(a)});
+    document.getElementById('area').value='';
+    draw();
+  });
+
+  function build(){
+    var n=document.getElementById('n').value.trim(), p=document.getElementById('p').value.trim(),
+        s=document.getElementById('site').value.trim(), w=document.getElementById('when').value;
+    var L=['Hello Ashutosh Trading Co., here is my tile requirement.','','Name: '+n,'Phone: '+p];
+    if(s) L.push('Site: '+s);
+    L.push('Visit: '+w,'','Requirement:');
+    rows.forEach(function(r){L.push('- '+r.space+': '+r.size+', '+r.finish+' finish, '+r.area+' sq ft');});
+    L.push('Total area: '+total()+' sq ft');
+    L.push('','Please share available shades and rates for these lines.');
+    return L.join('\n');
+  }
+  var form=document.getElementById('form'), prev=document.getElementById('prev');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('n').value.trim(), p=document.getElementById('p').value.replace(/\D/g,'');
+    var okN=n.length>1, okP=p.length>=10, okR=rows.length>0;
+    document.getElementById('f-name').classList.toggle('bad',!okN);
+    document.getElementById('f-phone').classList.toggle('bad',!okP);
+    if(!okN||!okP){prev.textContent='Please fill your name and a phone number with at least 10 digits.';return;}
+    if(!okR){prev.textContent='Add at least one line to the sheet before sending.';return;}
+    var text=build();
+    prev.textContent=text;
+    window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(text),'_blank','noopener');
+  });
+  ['n','p'].forEach(function(id){
+    document.getElementById(id).addEventListener('input',function(){
+      document.getElementById(id==='n'?'f-name':'f-phone').classList.remove('bad');
+    });
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
