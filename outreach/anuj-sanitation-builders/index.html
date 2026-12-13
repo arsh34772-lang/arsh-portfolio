@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Anuj Sanitation &amp; Builders — Fittings Enquiry List (Independent Concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1116;
+  --ink-2:#2C343C;
+  --muted:#6B7683;
+  --paper:#F4F6F7;
+  --card:#FFFFFF;
+  --line:#DFE4E8;
+  --teal:#1F6F78;
+  --teal-dk:#155158;
+  --copper:#C2703D;
+  --font-d:"Space Grotesk","Inter",system-ui,sans-serif;
+  --font-b:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-b);font-size:16px;line-height:1.6;overflow-x:hidden;padding-bottom:86px}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--font-d);font-weight:600;line-height:1.1;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+.wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 18px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--copper)}
+
+/* header */
+.top{background:var(--ink);color:#EDF1F3}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;max-width:1100px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:32px;height:32px;border-radius:8px;background:var(--teal);display:grid;place-items:center;font-family:var(--font-d);font-weight:700;font-size:14px;color:#fff;flex:0 0 auto}
+.brand-t b{display:block;font-family:var(--font-d);font-size:13.5px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-t span{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#93A0AC}
+.call{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1px solid #38424D;color:#EDF1F3;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 13px;border-radius:8px;white-space:nowrap}
+
+/* hero */
+.hero{background:var(--ink);color:#EDF1F3;padding:0 0 34px}
+.hero-in{max-width:1100px;margin:0 auto;padding:0 18px}
+.rate{display:inline-flex;align-items:center;gap:7px;border:1px solid #38424D;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:600;color:#D7DEE4}
+.rate .s{color:#E0A45E}
+.hero h1{font-size:clamp(28px,8vw,52px);margin-top:16px;max-width:17ch}
+.hero h1 span{color:#7FC3C9}
+.hero p{margin-top:14px;max-width:50ch;color:#AEB9C3;font-size:clamp(14.5px,3.9vw,17px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pill{font-size:11.5px;font-weight:600;letter-spacing:.04em;padding:6px 11px;border-radius:99px;background:#1B2129;border:1px solid #2C343C;color:#C3CDD5}
+
+/* section */
+.sec{padding:40px 0}
+.sec-h h2{font-size:clamp(22px,6vw,34px);margin-top:9px}
+.sec-h p{margin-top:11px;color:var(--ink-2);font-size:14.5px;max-width:52ch}
+
+/* catalogue */
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:22px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:13px;align-items:start;transition:border-color .18s,box-shadow .18s}
+.item.on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset}
+.glyph{width:46px;height:46px;border-radius:10px;background:#EEF3F4;display:grid;place-items:center;flex:0 0 auto}
+.glyph svg{width:24px;height:24px;stroke:var(--teal);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.item h3{font-family:var(--font-b);font-size:14.5px;font-weight:600;line-height:1.3}
+.item .note{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+.qty{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;padding-top:11px;border-top:1px dashed var(--line)}
+.qty-l{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stepper{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+.stepper button{width:36px;height:34px;border:0;background:#fff;font-size:17px;line-height:1;color:var(--ink);cursor:pointer;font-family:var(--font-b);font-weight:600}
+.stepper button:disabled{color:#C6CDD3;cursor:not-allowed}
+.stepper button:active:not(:disabled){background:#EEF3F4}
+.stepper .n{min-width:34px;text-align:center;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;border-left:1px solid var(--line);border-right:1px solid var(--line);height:34px;display:grid;place-items:center}
+
+/* builder */
+.build{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.build label{display:block;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.build input{width:100%;max-width:100%;font-family:var(--font-b);font-size:15px;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.build input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.hint{margin-top:10px;font-size:12.5px;font-weight:500;color:var(--copper);min-height:18px}
+.prev{margin-top:12px;background:#F1F4F5;border:1px dashed var(--line);border-radius:10px;padding:12px;font-size:12.5px;line-height:1.55;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;font-family:var(--font-b);font-size:14.5px;font-weight:600;padding:14px 18px;border-radius:11px;border:0;cursor:pointer;background:var(--teal);color:#fff;margin-top:13px;transition:background .18s,transform .1s}
+.btn:hover:not(:disabled){background:var(--teal-dk)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{background:#C9D2D7;color:#F4F6F7;cursor:not-allowed}
+
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(14,17,22,.97);backdrop-filter:blur(10px);border-top:1px solid #2C343C;padding:11px 18px;display:flex;align-items:center;gap:12px}
+.bar-in{max-width:1100px;margin:0 auto;width:100%;display:flex;align-items:center;gap:12px}
+.bar-txt{flex:1 1 auto;min-width:0;color:#EDF1F3}
+.bar-txt b{display:block;font-size:13px;font-weight:600;line-height:1.2}
+.bar-txt span{display:block;font-size:11px;color:#93A0AC;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-btn{flex:0 0 auto;background:var(--copper);color:#fff;border:0;border-radius:9px;padding:11px 16px;font-family:var(--font-b);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.bar-btn:disabled{background:#3A434D;color:#8A97A3;cursor:not-allowed}
+
+/* visit */
+.visit{border-top:1px solid var(--line);margin-top:36px;padding:32px 0 40px}
+.visit h2{font-size:clamp(20px,5.4vw,28px);margin-top:9px}
+.rows{margin-top:18px;display:grid;gap:13px}
+.r{display:grid;gap:2px}
+.r b{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.r span,.r a{font-size:14px;line-height:1.5;overflow-wrap:anywhere;text-decoration:none}
+.r a{border-bottom:1px solid var(--line)}
+.quote{margin-top:22px;padding:16px;border-left:3px solid var(--copper);background:#fff;border-radius:0 10px 10px 0;font-family:var(--font-d);font-size:16px;line-height:1.45;color:var(--ink-2)}
+.disc{margin-top:24px;font-size:11.5px;line-height:1.6;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}
+
+@media (min-width:600px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .item{grid-template-columns:auto minmax(0,1fr);align-items:center}
+  .qty{grid-column:1 / -1}
+}
+@media (min-width:860px){
+  body{padding-bottom:0}
+  .bar{display:none}
+  .hero{padding-bottom:46px}
+  .sec{padding:54px 0}
+  .item{grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+  .qty{grid-column:auto;border-top:0;padding-top:0;margin-top:0;flex-direction:column;align-items:flex-end;gap:6px}
+  .qty-l{display:none}
+  .build{padding:22px;max-width:620px}
+  .btn{width:auto;min-width:260px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="mark">A</div>
+      <div class="brand-t">
+        <b>Anuj Sanitation &amp; Builders</b>
+        <span>Basant City, Ludhiana</span>
+      </div>
+    </div>
+    <a class="call" href="tel:+918872710081">Call</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <div class="rate"><span class="s">&#9733;</span> 4.9 on Google &middot; 31 reviews</div>
+    <h1>Build your <span>fittings list</span> before you reach the counter.</h1>
+    <p>Jaquar bathroom fittings, sanitaryware, SS chrome interior and Dupont interior. This concept page lets you tick off what you need, set quantities, and send the whole list in one message.</p>
+    <div class="meta">
+      <span class="pill">12+ years in Ludhiana</span>
+      <span class="pill">Jaquar fittings</span>
+      <span class="pill">Sanitaryware</span>
+      <span class="pill">SS chrome interior</span>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="sec wrap" id="list">
+    <div class="sec-h">
+      <span class="eyebrow">Your enquiry list</span>
+      <h2>Six things most bathrooms need. Set the quantity.</h2>
+      <p>Add what you are looking for. Nothing is ordered here. The list simply travels to the store on WhatsApp so the reply already knows what you want.</p>
+    </div>
+
+    <div class="grid" id="grid">
+      <article class="item" data-name="Wall-hung WC">
+        <div class="glyph"><svg viewBox="0 0 24 24"><path d="M5 5h9a3 3 0 0 1 3 3v3H5z"/><path d="M5 11h12a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M7 18h9"/></svg></div>
+        <div>
+          <h3>Wall-hung WC</h3>
+          <p class="note">Rimless or standard, with concealed cistern options</p>
+        </div>
+        <div class="qty">
+          <span class="qty-l">Qty</span>
+          <div class="stepper" data-step>
+            <button type="button" data-d="-1" aria-label="Decrease Wall-hung WC" disabled>&minus;</button>
+            <span class="n" data-n>0</span>
+            <button type="button" data-d="1" aria-label="Increase Wall-hung WC">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="item" data-name="Basin mixer tap">
+        <div class="glyph"><svg viewBox="0 0 24 24"><path d="M7 20V9a2 2 0 0 1 2-2h2"/><path d="M11 7h5a3 3 0 0 1 3 3v1"/><path d="M19 11v2"/><path d="M5 20h4"/></svg></div>
+        <div>
+          <h3>Basin mixer tap</h3>
+          <p class="note">Single lever, in chrome or a matte finish</p>
+        </div>
+        <div class="qty">
+          <span class="qty-l">Qty</span>
+          <div class="stepper" data-step>
+            <button type="button" data-d="-1" aria-label="Decrease Basin mixer tap" disabled>&minus;</button>
+            <span class="n" data-n>0</span>
+            <button type="button" data-d="1" aria-label="Increase Basin mixer tap">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="item" data-name="Shower panel or diverter">
+        <div class="glyph"><svg viewBox="0 0 24 24"><path d="M6 4h6v5"/><path d="M9 9h7"/><path d="M12 9v4"/><path d="M10 13h4l1 7H9z"/></svg></div>
+        <div>
+          <h3>Shower panel or diverter</h3>
+          <p class="note">Overhead, hand shower, or both on one diverter</p>
+        </div>
+        <div class="qty">
+          <span class="qty-l">Qty</span>
+          <div class="stepper" data-step>
+            <button type="button" data-d="-1" aria-label="Decrease Shower panel or diverter" disabled>&minus;</button>
+            <span class="n" data-n>0</span>
+            <button type="button" data-d="1" aria-label="Increase Shower panel or diverter">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="item" data-name="Vanity unit">
+        <div class="glyph"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="11" rx="2"/><path d="M3 11h18"/><path d="M7 17v3"/><path d="M17 17v3"/></svg></div>
+        <div>
+          <h3>Vanity unit</h3>
+          <p class="note">With basin, or cabinet only to match your counter</p>
+        </div>
+        <div class="qty">
+          <span class="qty-l">Qty</span>
+          <div class="stepper" data-step>
+            <button type="button" data-d="-1" aria-label="Decrease Vanity unit" disabled>&minus;</button>
+            <span class="n" data-n>0</span>
+            <button type="button" data-d="1" aria-label="Increase Vanity unit">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="item" data-name="Mirror with light">
+        <div class="glyph"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="2"/><path d="M9 21h6"/><path d="M12 17v4"/><path d="M8 7l8 6"/></svg></div>
+        <div>
+          <h3>Mirror with light</h3>
+          <p class="note">Backlit or plain, sized to the vanity</p>
+        </div>
+        <div class="qty">
+          <span class="qty-l">Qty</span>
+          <div class="stepper" data-step>
+            <button type="button" data-d="-1" aria-label="Decrease Mirror with light" disabled>&minus;</button>
+            <span class="n" data-n>0</span>
+            <button type="button" data-d="1" aria-label="Increase Mirror with light">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="item" data-name="Floor drain and angle valve">
+        <div class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/><path d="M4 12h16"/></svg></div>
+        <div>
+          <h3>Floor drain and angle valve</h3>
+          <p class="note">The small parts that get forgotten on the last day</p>
+        </div>
+        <div class="qty">
+          <span class="qty-l">Qty</span>
+          <div class="stepper" data-step>
+            <button type="button" data-d="-1" aria-label="Decrease Floor drain and angle valve" disabled>&minus;</button>
+            <span class="n" data-n>0</span>
+            <button type="button" data-d="1" aria-label="Increase Floor drain and angle valve">+</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="build">
+      <label for="who">Your name <span style="text-transform:none;letter-spacing:0;font-weight:400">(optional)</span></label>
+      <input id="who" type="text" placeholder="e.g. Manpreet" autocomplete="name" maxlength="40">
+      <div class="hint" id="hint">Add at least one item to build the message.</div>
+      <div class="prev" id="prev"></div>
+      <button class="btn" id="send" disabled>Send this list on WhatsApp</button>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="visit">
+      <span class="eyebrow">Visit the store</span>
+      <h2>Backside Keys Hotel, Threekey Colony Road, Basant City.</h2>
+      <div class="rows">
+        <div class="r">
+          <b>Address</b>
+          <span>Backside Keys Hotel, Threekey Colony Road, opposite Kwality Departmental Store, Jagjit Nagar, Basant City, Ludhiana, Punjab 142022</span>
+        </div>
+        <div class="r">
+          <b>Phone</b>
+          <a href="tel:+918872710081">+91 88727 10081</a>
+        </div>
+        <div class="r">
+          <b>Stock</b>
+          <span>Jaquar bathroom fittings, sanitaryware, SS chrome interior, Dupont interior</span>
+        </div>
+      </div>
+      <div class="quote">Building spaces. Creating trust. From foundation to finish.</div>
+      <div class="disc">Independent concept. This page is a design demonstration created by Arshdeep and is not the official website of Anuj Sanitation &amp; Builders. It is not affiliated with, endorsed by, or operated by the business. No products are sold here and no prices are quoted.</div>
+    </div>
+  </section>
+</main>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="bar-txt">
+      <b id="barCount">No items yet</b>
+      <span id="barSum">Tap + to start your list</span>
+    </div>
+    <button class="bar-btn" id="barSend" disabled>Send</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var grid = document.getElementById("grid");
+  var hintEl = document.getElementById("hint");
+  var prevEl = document.getElementById("prev");
+  var sendBtn = document.getElementById("send");
+  var barSend = document.getElementById("barSend");
+  var barCount = document.getElementById("barCount");
+  var barSum = document.getElementById("barSum");
+  var whoEl = document.getElementById("who");
+
+  function read(){
+    var out = [];
+    var cards = grid.querySelectorAll(".item");
+    for (var i=0;i<cards.length;i++){
+      var c = cards[i];
+      var n = parseInt(c.querySelector("[data-n]").textContent, 10) || 0;
+      if (n > 0) out.push({ name: c.dataset.name, qty: n });
+    }
+    return out;
+  }
+
+  function message(){
+    var items = read();
+    var lines = [];
+    lines.push("Hi Anuj Sanitation & Builders, I used the concept page and made a fittings list.");
+    lines.push("");
+    for (var i=0;i<items.length;i++){ lines.push(items[i].qty + " x " + items[i].name); }
+    lines.push("");
+    lines.push("Can you tell me what you have in stock and the price for this?");
+    if (whoEl.value.trim()) { lines.push("My name is " + whoEl.value.trim() + "."); }
+    return lines.join("\n");
+  }
+
+  function render(){
+    var items = read();
+    var total = 0;
+    var names = [];
+    for (var i=0;i<items.length;i++){ total += items[i].qty; names.push(items[i].name); }
+    var empty = items.length === 0;
+
+    sendBtn.disabled = empty;
+    barSend.disabled = empty;
+
+    hintEl.textContent = empty ? "Add at least one item to build the message." : "Ready to send.";
+    hintEl.style.color = empty ? "#C2703D" : "#1F6F78";
+
+    if (empty){
+      barCount.textContent = "No items yet";
+      barSum.textContent = "Tap + to start your list";
+      prevEl.textContent = "Your list is empty. Add a quantity above and the message will appear here.";
+    } else {
+      barCount.textContent = total + (total === 1 ? " item" : " items");
+      barSum.textContent = names.join(", ");
+      prevEl.textContent = message();
+    }
+  }
+
+  grid.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-d]");
+    if (!btn) return;
+    var stepper = btn.closest("[data-step]");
+    var card = btn.closest(".item");
+    var nEl = stepper.querySelector("[data-n]");
+    var n = parseInt(nEl.textContent, 10) || 0;
+    n += parseInt(btn.dataset.d, 10);
+    if (n < 0) n = 0;
+    if (n > 20) n = 20;
+    nEl.textContent = n;
+    stepper.querySelector("[data-d='-1']").disabled = n === 0;
+    stepper.querySelector("[data-d='1']").disabled = n === 20;
+    if (n > 0) { card.classList.add("on"); } else { card.classList.remove("on"); }
+    render();
+  });
+
+  whoEl.addEventListener("input", render);
+
+  function go(){
+    var items = read();
+    if (items.length === 0) { render(); return; }
+    window.open("https://wa.me/918872710081?text=" + encodeURIComponent(message()), "_blank", "noopener");
+  }
+  sendBtn.addEventListener("click", go);
+  barSend.addEventListener("click", go);
+
+  render();
+})();
+</script>
+</body>
+</html>
