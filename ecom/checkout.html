@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — DETECTA</title>
+<meta name="description" content="Pay online or request a quote.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1215">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1215'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23E4572E'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="top"><div class="wrap top__in">
+  <span>Industrial gas detection &middot; Sales, service and calibration</span>
+  <span class="top__r"><a href="tel:+919876543210">+91 98765 43210</a><a href="mailto:sales@example.com">sales@example.com</a></span>
+</div></div>
+
+<header class="hdr"><div class="wrap hdr__in">
+  <a class="logo" href="index.html" aria-label="DETECTA home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg>
+    DETECTA
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="shop.html?cat=handheld">Handheld</a>
+    <a href="shop.html?cat=fixed">Fixed systems</a>
+    <a href="shop.html?cat=calibration">Calibration</a>
+    <a href="shop.html">All products</a>
+  </nav>
+  <div class="hdr__act">
+    <a class="icon-btn" href="cart.html" aria-label="Cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg>
+      <span class="cart-n">0</span>
+    </a>
+    <a class="btn btn--p btn--sm" href="checkout.html">Request a quote</a>
+  </div>
+</div>
+<div class="mnav"><div class="wrap mnav__in">
+  <a href="shop.html?cat=handheld">Handheld</a><a href="shop.html?cat=fixed">Fixed systems</a>
+  <a href="shop.html?cat=calibration">Calibration</a><a href="shop.html?cat=accessory">Accessories</a>
+  <a href="shop.html">All products</a>
+</div></div>
+</header>
+
+<main>
+
+<section class="sec"><div class="wrap">
+  <h1 class="sec__h" style="font-size:clamp(26px,4.6vw,38px)">Checkout</h1>
+  <p class="sec__p">Pay online, or ask for a formal quote with GST and freight.</p>
+  <div class="co">
+    <form id="coForm" novalidate>
+      <h2 style="font-size:16px;margin-bottom:14px">Contact</h2>
+      <div class="f2">
+        <div class="field"><label for="fname">Full name</label><input id="fname" name="fname" required autocomplete="name"><span class="err">Enter your name</span></div>
+        <div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization"></div>
+      </div>
+      <div class="f2">
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"><span class="err">Enter a valid email</span></div>
+        <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" required inputmode="tel" autocomplete="tel"><span class="err">Enter a valid phone number</span></div>
+      </div>
+
+      <h2 style="font-size:16px;margin:22px 0 14px">Delivery address</h2>
+      <div class="field"><label for="addr">Address</label><input id="addr" name="addr" required autocomplete="street-address"><span class="err">Enter the delivery address</span></div>
+      <div class="f2">
+        <div class="field"><label for="city">City</label><input id="city" name="city" required autocomplete="address-level2"><span class="err">Enter the city</span></div>
+        <div class="field"><label for="pin">PIN code</label><input id="pin" name="pin" required inputmode="numeric" maxlength="6" autocomplete="postal-code"><span class="err">Enter a 6-digit PIN code</span></div>
+      </div>
+
+      <h2 style="font-size:16px;margin:22px 0 14px">Payment</h2>
+      <div class="pay">
+        <label class="payopt"><input type="radio" name="pay" value="online" checked><span><b>Pay online</b><span>Card, UPI or netbanking through Razorpay.</span></span></label>
+        <label class="payopt"><input type="radio" name="pay" value="quote"><span><b>Request a quote</b><span>We send a formal quote with GST and freight, then you pay on invoice.</span></span></label>
+      </div>
+      <p class="note">Card details are never entered on this site. They are typed inside the Razorpay window, and the payment is verified on the server before an order is confirmed.</p>
+
+      <button class="btn btn--p btn--full" style="margin-top:20px" type="submit">Place order</button>
+      <div id="coDone" style="display:none;margin-top:20px;border:1px solid var(--line);border-radius:6px;padding:18px;background:#fff"></div>
+    </form>
+    <aside class="summary" id="coSum" aria-label="Order summary"></aside>
+  </div>
+</div></section>
+</main>
+
+<footer class="ftr"><div class="wrap">
+  <div class="ftr__in">
+    <div>
+      <b>DETECTA</b>
+      <p style="max-width:38ch">Gas detection instruments and calibration for factories, kitchens, refineries and municipal teams. Sales, service and spares across India.</p>
+    </div>
+    <div><b>Products</b><ul>
+      <li><a href="shop.html?cat=handheld">Handheld detectors</a></li>
+      <li><a href="shop.html?cat=fixed">Fixed transmitters</a></li>
+      <li><a href="shop.html?cat=calibration">Calibration stations</a></li>
+      <li><a href="shop.html?cat=accessory">Pumps and probes</a></li>
+    </ul></div>
+    <div><b>Support</b><ul>
+      <li><a href="checkout.html">Request a quote</a></li>
+      <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+      <li><a href="mailto:sales@example.com">sales@example.com</a></li>
+    </ul></div>
+  </div>
+  <div class="ftr__base">
+    <span>&copy; <span data-year>2026</span> DETECTA. Concept build.</span>
+    <span>Sample catalogue for a design concept. Not a live shop.</span>
+  </div>
+</div></footer>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
