@@ -217,3 +217,60 @@ button{font:inherit;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:var(--r);font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} html{scroll-behavior:auto} }
+
+/* ================= refinement layer: instrument-panel craft ================= */
+:root{--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+
+/* technical data reads as instrument output */
+.readout b,.pd__sku,.specs dt,.pcard__spec,.sumrow small,.sort select{font-family:var(--mono)}
+
+/* hero readout strip — real spec numbers, not decoration */
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:28px}
+.readout div{background:#fff;padding:13px 15px}
+.readout span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.readout b{display:block;font-size:15.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+@media(max-width:560px){.readout{grid-template-columns:1fr 1fr}.readout div:nth-child(3){grid-column:1/-1}}
+
+/* dark instrument band: contrast against the white catalogue */
+.facts{background:#0B1215;border-color:#22323A}
+.facts .fact{background:#0B1215;color:#E8EEF1}
+.facts .fact svg{color:var(--acc)}
+.facts .fact b{color:#FFFFFF}
+.facts .fact span{color:#93A4AD}
+
+/* measuring-frame ticks on the product art */
+.pcard__art{position:relative}
+.pcard__art::before,.pcard__art::after{content:"";position:absolute;width:9px;height:9px;border:1px solid var(--line);pointer-events:none}
+.pcard__art::before{top:9px;left:9px;border-right:0;border-bottom:0}
+.pcard__art::after{bottom:9px;right:9px;border-left:0;border-top:0}
+
+/* nav scroll affordance so the last chip is never half-cut */
+.mnav{position:relative}
+.mnav::after{content:"";position:absolute;top:0;right:0;bottom:0;width:34px;background:linear-gradient(90deg,rgba(255,255,255,0),#FFFFFF);pointer-events:none}
+.mnav__in{padding-right:36px;scroll-snap-type:x proximity}
+.mnav a{scroll-snap-align:start}
+
+/* focus that is visible on every control */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+
+/* ================= mobile CTAs ================= */
+@media(max-width:600px){
+  .hdr__act .btn{min-height:44px;padding:10px 13px;font-size:13.5px}
+  .hero__cta{flex-direction:column;align-items:stretch;gap:10px}
+  .hero__cta .btn{width:100%;min-height:50px;font-size:15.5px}
+  .pcard__foot .btn{width:100%;min-height:46px}
+  .pd__buy .btn,.summary .btn,.empty .btn,.band .btn{width:100%;min-height:50px;font-size:15px}
+  .qty button{min-width:44px;min-height:44px}
+  .pcard__b{display:flex;flex-direction:column}
+  .pcard__b .pcard__foot{margin-top:auto}
+}
+
+/* header CTA must never wrap to two lines */
+.hdr__act .btn{white-space:nowrap}
+@media(max-width:359px){ .hdr__act .btn{padding:9px 11px;font-size:12.5px} .logo{font-size:15px} }
+
+/* hero art framed like a measuring instrument */
+.hero__art{position:relative}
+.hero__art::before,.hero__art::after{content:"";position:absolute;width:14px;height:14px;border:1px solid rgba(11,18,21,.22);pointer-events:none}
+.hero__art::before{top:10px;left:10px;border-right:0;border-bottom:0}
+.hero__art::after{bottom:10px;right:10px;border-left:0;border-top:0}
