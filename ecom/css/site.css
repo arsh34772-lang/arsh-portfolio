@@ -274,3 +274,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .hero__art::before,.hero__art::after{content:"";position:absolute;width:14px;height:14px;border:1px solid rgba(11,18,21,.22);pointer-events:none}
 .hero__art::before{top:10px;left:10px;border-right:0;border-bottom:0}
 .hero__art::after{bottom:10px;right:10px;border-left:0;border-top:0}
+
+/* mobile nav: never truncate a label */
+.mnav .sm{display:none}
+@media(max-width:430px){
+  .mnav .lg{display:none}
+  .mnav .sm{display:inline}
+  .mnav__in{gap:15px;font-size:12.5px;padding-right:30px}
+}
+@media(max-width:359px){ .mnav__in{gap:12px;font-size:12px;padding-right:26px} }
