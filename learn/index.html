@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web development, A to Z</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#15181B;--ink2:#2E353B;--mut:#5F6B73;--dim:#8A959C;--line:#E3E7EA;--bg:#FCFCFB;--acc:#B4531A;--accbg:#FDF3EC;--code:#F3F5F6}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink2);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+header{padding:56px 0 30px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.12;letter-spacing:-.02em;color:var(--ink);margin:0 0 14px;font-weight:700}
+.sub{font-size:17px;color:var(--mut);margin:0;max-width:56ch}
+.meta{margin-top:18px;font-size:13px;color:var(--dim)}
+nav.toc{margin:34px 0 0;padding:0;list-style:none;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+@media(min-width:620px){nav.toc{grid-template-columns:1fr 1fr}}
+nav.toc a{display:flex;gap:10px;align-items:baseline;padding:11px 14px;background:#fff;color:var(--ink2);text-decoration:none;font-size:14.5px}
+nav.toc a:hover{background:var(--accbg);color:var(--acc)}
+nav.toc b{font-size:11px;color:var(--dim);font-weight:600;min-width:18px}
+section{padding:38px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(20px,4.6vw,26px);line-height:1.2;letter-spacing:-.01em;color:var(--ink);margin:0 0 6px;font-weight:700;scroll-margin-top:20px}
+.lead{color:var(--mut);margin:0 0 22px;font-size:15.5px}
+h3{font-size:15px;color:var(--ink);margin:22px 0 6px;font-weight:650}
+p{margin:0 0 12px}
+ul{margin:0 0 14px;padding-left:20px}
+li{margin-bottom:7px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em;font-family:ui-monospace,Menlo,Consolas,monospace;color:#334}
+dl{margin:0}
+dt{font-weight:650;color:var(--ink);margin-top:16px;font-size:15.5px}
+dd{margin:3px 0 0;color:var(--ink2)}
+.rare dt{color:var(--acc)}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;background:var(--accbg);color:var(--acc);padding:2px 7px;border-radius:4px;margin-left:7px;vertical-align:2px;font-weight:700}
+.callout{background:#fff;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:6px;padding:14px 16px;margin:18px 0}
+.callout p:last-child{margin:0}
+footer{padding:34px 0 60px;color:var(--dim);font-size:13.5px}
+.top{position:fixed;right:16px;bottom:16px;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:11px 15px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.16)}
+@media print{.top{display:none}body{font-size:11pt}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Web development, A&nbsp;to&nbsp;Z</h1>
+  <p class="sub">Everything that exists in building a website, in plain words. Including the things you only meet once in a hundred sites.</p>
+  <p class="meta">Written for Arshdeep · 17 December 2026 · keep this, read one section at a time</p>
+  <nav class="toc">
+    <a href="#s1"><b>1</b> How the web works</a>
+    <a href="#s2"><b>2</b> The three languages</a>
+    <a href="#s3"><b>3</b> Anatomy of a page</a>
+    <a href="#s4"><b>4</b> Layout and responsive</a>
+    <a href="#s5"><b>5</b> Design systems</a>
+    <a href="#s6"><b>6</b> Images, fonts, media</a>
+    <a href="#s7"><b>7</b> JavaScript</a>
+    <a href="#s8"><b>8</b> Frameworks</a>
+    <a href="#s9"><b>9</b> Backend and data</a>
+    <a href="#s10"><b>10</b> Login and accounts</a>
+    <a href="#s11"><b>11</b> Payments</a>
+    <a href="#s12"><b>12</b> Security</a>
+    <a href="#s13"><b>13</b> Speed</a>
+    <a href="#s14"><b>14</b> Search (SEO)</a>
+    <a href="#s15"><b>15</b> Accessibility</a>
+    <a href="#s16"><b>16</b> Analytics</a>
+    <a href="#s17"><b>17</b> Domains and email</a>
+    <a href="#s18"><b>18</b> Git and going live</a>
+    <a href="#s19"><b>19</b> Testing</a>
+    <a href="#s20"><b>20</b> Debugging</a>
+    <a href="#s21"><b>21</b> Once in 100 sites</a>
+    <a href="#s22"><b>22</b> What you actually need</a>
+  </nav>
+</header>
+
+<section id="s1">
+<h2>1 · How the web actually works</h2>
+<p class="lead">Before code, know the road a page travels to reach a phone. Every confusing thing later makes sense once this is clear.</p>
+<dl>
+<dt>Domain</dt><dd>The name you rent, like <code>arshvisuals.com</code>. Rented yearly from a registrar. It is not a website, it is only the name.</dd>
+<dt>DNS</dt><dd>The internet's phone book. It turns the name into a server address. When people say "the DNS has not propagated", they mean the phone book has not updated everywhere yet.</dd>
+<dt>Hosting</dt><dd>The computer that stores your files and answers visitors. Can be a big shared machine, or a service like GitHub Pages that only serves files.</dd>
+<dt>HTTPS / SSL</dt><dd>The padlock. It encrypts the traffic between phone and server. Free certificates exist (Let's Encrypt). Without it Chrome shows "Not secure" and people leave.</dd>
+<dt>HTTP request and response</dt><dd>The browser asks "give me this page", the server answers with a status code and the file. 200 means fine, 404 means not found, 500 means the server broke.</dd>
+<dt>CDN</dt><dd>Copies of your files kept in many cities so the nearest one answers. Makes a site fast in Amritsar and in Delhi without extra work.</dd>
+<dt>The browser</dt><dd>It downloads HTML, then CSS, then images, then JavaScript, and paints the screen. The order matters enormously for speed.</dd>
+<dt>Cache</dt><dd>The browser and the CDN keep old copies to go faster. This is why you sometimes see a broken old version after an update. The fix is a version in the file name, like <code>site.css?v=4</code>.</dd>
+<dt>Static vs dynamic</dt><dd>A static site is files sitting on a disk, same for everyone, cheap and very hard to break. A dynamic site builds the page per visitor from a database, needed when there are logins, orders or stock.</dd>
+</dl>
+</section>
+
+<section id="s2">
+<h2>2 · The three languages</h2>
+<p class="lead">Everything a browser shows is made of three things. Nothing else.</p>
+<dl>
+<dt>HTML — the structure</dt><dd>What things are. A heading, a paragraph, a button, an image. It is not styling, it is meaning.</dd>
+<dt>CSS — the appearance</dt><dd>How they look and where they sit. Colour, size, spacing, layout, animation.</dd>
+<dt>JavaScript — the behaviour</dt><dd>What happens when you click. Opening a menu, adding to cart, sending a form, animating.</dd>
+<dt>Where other things fit</dt><dd>React, Next.js, Tailwind, Vue — all of these are still HTML, CSS and JavaScript underneath. They are ways of writing it, not new languages.</dd>
+</dl>
+<div class="callout"><p>If you can read HTML and CSS, you can open any website, press Ctrl+U, and understand what it is made of. That is the single most useful skill for not feeling lost.</p></div>
+</section>
+
+<section id="s3">
+<h2>3 · Anatomy of a page</h2>
+<p class="lead">Every good page is the same handful of parts, arranged differently.</p>
+<dl>
+<dt>Head</dt><dd>The invisible part: page title, description, icon, links to CSS. Nothing here is visible, everything here affects search and sharing.</dd>
+<dt>Header</dt><dd>Logo, navigation, main call to action. It is not a decoration, it is the map.</dd>
+<dt>Hero</dt><dd>The first screen. One clear promise, one clear action. Most visitors decide here.</dd>
+<dt>Section rhythm</dt><dd>Repeating blocks of proof: what you do, work, price, questions, contact. Consistent spacing is what makes a page feel designed instead of assembled.</dd>
+<dt>Footer</dt><dd>Address, phone, hours, links, legal. Visitors look for it more than designers think.</dd>
+<dt>Semantic HTML</dt><dd>Using <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>footer</code> instead of a pile of <code>div</code>. Screen readers and Google both rely on it.</dd>
+<dt>Forms</dt><dd>Name, phone, message. Every field needs a real label, a type, and a clear error message. A form without validation is a form that loses customers.</dd>
+<dt>States</dt><dd>Empty, loading, error, success. Most sites only design the success case, which is why they feel broken when something goes wrong.</dd>
+</dl>
+</section>
+<section id="s4">
+<h2>4 · Layout and responsive</h2>
+<p class="lead">This is where most beginner sites break, and where your 22px gutter rule comes from.</p>
+<dl>
+<dt>Box model</dt><dd>Every element is a box: content, padding inside, border, margin outside. 90% of "why is this spacing wrong" is the box model.</dd>
+<dt>Flexbox</dt><dd>For arranging things in one direction: a row of buttons, a stack of cards.</dd>
+<dt>Grid</dt><dd>For two directions at once: a gallery, a page skeleton. Grid is the stronger tool for whole layouts.</dd>
+<dt>Viewport units</dt><dd><code>vh</code> and <code>vw</code> are percentages of the screen. Careful: <code>100vh</code> on phones is taller than the visible area because of the browser bar, which is why <code>100svh</code> exists.</dd>
+<dt>Media queries</dt><dd>"At this width, do this." Used sparingly, only where the layout genuinely changes.</dd>
+<dt>clamp()</dt><dd>A font size that grows with the screen but never goes below or above a limit. This is how professional sites avoid 12 sizes of manual tweaking.</dd>
+<dt>Gutter</dt><dd>The empty strip at the left and right edge. Content must never touch the screen edge. On a phone, 20 to 24 pixels is the working minimum.</dd>
+<dt>Overflow</dt><dd>When something is wider than the screen, the page slides sideways. This is the number one mobile bug, and it is always caused by one specific element being too wide, never by the whole page.</dd>
+<dt>Breakpoint categories</dt><dd>Roughly: phone 320 to 430, large phone and small tablet 431 to 767, tablet 768 to 1023, laptop 1024 to 1439, desktop 1440 and up. Design for the category, not one exact number.</dd>
+<dt>Sticky, fixed, absolute</dt><dd>Three different ways of taking an element out of normal flow. Confusing names, very different behaviour.</dd>
+</dl>
+</section>
+
+<section id="s5">
+<h2>5 · Design systems</h2>
+<p class="lead">What separates a designed site from an assembled one. This is the part clients cannot name but always feel.</p>
+<dl>
+<dt>Design tokens</dt><dd>Named values instead of scattered numbers: <code>--ink</code>, <code>--accent</code>, <code>--space-4</code>. Change one, the whole site updates.</dd>
+<dt>Type scale</dt><dd>A fixed set of sizes, not arbitrary ones. Usually five to seven steps, each clearly different from the last.</dd>
+<dt>Line height and tracking</dt><dd>Space between lines and between letters. Big headings need tighter tracking and shorter line height, body text needs more.</dd>
+<dt>Font pairing</dt><dd>Two fonts at most: one for headings, one for text. Or one font in two weights, which is safer.</dd>
+<dt>Colour roles</dt><dd>Not "a palette" but jobs: background, surface, text, muted text, border, accent, danger. One accent used sparingly reads as premium. Five accents read as amateur.</dd>
+<dt>Spacing scale</dt><dd>A rhythm like 4, 8, 12, 16, 24, 32, 48, 64. Consistent rhythm is what makes a page feel calm.</dd>
+<dt>Contrast</dt><dd>Text must be readable against its background. There is a mathematical ratio for this, and 4.5:1 is the usual minimum for body text.</dd>
+<dt>Hierarchy</dt><dd>What the eye sees first, second, third. If everything is bold, nothing is.</dd>
+<dt>Radius and shadow</dt><dd>Small decisions that must be consistent. Mixed corner radii are the fastest way to look homemade.</dd>
+</dl>
+</section>
+
+<section id="s6">
+<h2>6 · Images, fonts, media</h2>
+<p class="lead">Usually more than half the weight of a page, and the usual reason a site feels slow.</p>
+<dl>
+<dt>Formats</dt><dd>JPG for photos, PNG for transparency, SVG for logos and icons, WebP and AVIF for modern compression. Serving a 3MB photo where 120KB would do is the most common performance mistake on the web.</dd>
+<dt>srcset and sizes</dt><dd>Telling the browser "here are five sizes, pick what fits this phone". Without it, a phone downloads the desktop image.</dd>
+<dt>Lazy loading</dt><dd>Images below the fold load only when scrolled near. Never lazy-load the hero image, that delays the thing people came to see.</dd>
+<dt>Aspect ratio</dt><dd>Reserving the image's shape before it loads, so the page does not jump when it arrives. Page jumping is a real ranking and experience problem.</dd>
+<dt>Alt text</dt><dd>A description for people who cannot see the image. Also read by Google. "Photo" is useless, "Black gas detector with orange display" is right.</dd>
+<dt>Font loading</dt><dd>Custom fonts must download. Until they do, text either hides or shows in a fallback. <code>font-display: swap</code> shows fallback text immediately, which is almost always the better choice.</dd>
+<dt>Hosting fonts yourself</dt><dd>Downloading the font file and serving it from your own site. Faster, private, and it cannot break because someone else's service changed.</dd>
+<dt>Video</dt><dd>Never autoplay a large video on mobile. Use a poster image, a compressed file, and a play button. For backgrounds, a short silent loop under 2MB.</dd>
+<dt>Icons</dt><dd>SVG, not images. They stay sharp at any size and cost almost nothing.</dd>
+</dl>
+</section>
+
+<section id="s7">
+<h2>7 · JavaScript</h2>
+<p class="lead">The behaviour layer. Powerful, and the easiest place to break a site.</p>
+<dl>
+<dt>What it does</dt><dd>Responds to clicks, changes the page without reloading, talks to a server, stores small things in the browser.</dd>
+<dt>DOM</dt><dd>The page as a tree of elements that JavaScript can find and change.</dd>
+<dt>Events</dt><dd>click, submit, scroll, input, keydown. Almost all interactivity is "when this happens, do that".</dd>
+<dt>localStorage</dt><dd>A small store inside the browser that survives a refresh. This is how a cart remembers items without a server.</dd>
+<dt>fetch</dt><dd>Asking a server for data without reloading the page.</dd>
+<dt>Async and await</dt><dd>Waiting for something slow (a server, a file) without freezing the page.</dd>
+<dt>Errors</dt><dd>One JavaScript error can stop everything after it. This is why the console must be checked on every build, not just when something looks wrong.</dd>
+<dt>When not to use it</dt><dd>If CSS can do it, CSS should do it. Menus, hovers, simple reveals: CSS is faster, lighter and harder to break.</dd>
+</dl>
+</section>
+<section id="s8">
+<h2>8 · Frameworks</h2>
+<p class="lead">The names you keep hearing. What they actually are, and when they are the wrong tool.</p>
+<dl>
+<dt>React</dt><dd>A way of building interfaces from reusable pieces called components, with the page updating itself when data changes. Needs a build step and JavaScript to run at all.</dd>
+<dt>Next.js</dt><dd>React plus a server. It can build pages ahead of time (fast, good for search) or on each request. The most common professional stack today.</dd>
+<dt>Vue and Svelte</dt><dd>Same idea as React, different syntax and philosophy. Smaller communities, very pleasant to work in.</dd>
+<dt>Tailwind</dt><dd>Styling by writing small utility classes in the HTML instead of a stylesheet. Fast to build with, ugly to read for beginners.</dd>
+<dt>Astro</dt><dd>Ships almost no JavaScript by default. Excellent for content sites that need to be fast.</dd>
+<dt>Static HTML</dt><dd>No framework. Fastest, cheapest, hardest to break, easiest to hand over to a client. For a local business one-pager this is usually the correct answer, not a compromise.</dd>
+<dt>SPA, SSR, SSG, ISR</dt><dd>Four ways of deciding when the page is built: in the browser, on the server per request, at build time, or rebuilt in the background on a timer. The acronyms confuse people far more than the ideas deserve.</dd>
+<dt>Headless CMS</dt><dd>The client edits content in a friendly panel, the site pulls it as data. Useful when a client must change text often without calling you.</dd>
+</dl>
+<div class="callout"><p>Rule of thumb: a framework earns its place when there is repeated data, many similar pages, or state that must stay in sync. For five pages of text and photos, it adds risk without adding anything.</p></div>
+</section>
+
+<section id="s9">
+<h2>9 · Backend and data</h2>
+<p class="lead">What exists behind the page, when there is anything behind it.</p>
+<dl>
+<dt>Server</dt><dd>A program that answers requests. It can store things, check who is allowed, and do work the browser must not be trusted with.</dd>
+<dt>Database</dt><dd>Where records live: customers, orders, products. Postgres and MySQL are the classic relational ones. Firebase and Supabase wrap a database plus logins plus storage into one service.</dd>
+<dt>Tables, rows, columns</dt><dd>A table is a spreadsheet, a row is one record, a column is one field.</dd>
+<dt>API</dt><dd>The agreed way for one program to ask another for something. "Send me the products" returns data, usually as JSON.</dd>
+<dt>JSON</dt><dd>The plain text format data travels in. Looks like a list of labelled values.</dd>
+<dt>Serverless</dt><dd>Small pieces of code that run only when called, no server to maintain. Cheap, and it cannot be left running badly.</dd>
+<dt>Edge function</dt><dd>The same idea, run from a city near the visitor instead of one central machine.</dd>
+<dt>Migrations</dt><dd>Versioned, written-down changes to a database structure. Without them, changing a table later becomes guesswork.</dd>
+<dt>Backups</dt><dd>A copy you can restore. A backup nobody has ever restored is not a backup, it is a hope. This is item nine of your security review for exactly that reason.</dd>
+<dt>Rate limit</dt><dd>A cap on how many requests one person or one IP can make. Stops abuse and runaway costs.</dd>
+</dl>
+</section>
+
+<section id="s10">
+<h2>10 · Login and accounts</h2>
+<p class="lead">The part beginners underestimate most, and attackers look at first.</p>
+<dl>
+<dt>Session</dt><dd>The server remembers you after login, usually with a cookie. The old, robust way.</dd>
+<dt>JWT</dt><dd>A signed token the browser carries. Popular, easy to get wrong, and dangerous if it never expires.</dd>
+<dt>Password storage</dt><dd>Never stored as text. Hashed with a slow algorithm (bcrypt, argon2) plus a random salt. If a database leaks, hashes are the only thing protecting your users.</dd>
+<dt>2FA</dt><dd>A second proof: an app code or SMS. The single highest-value security upgrade for any account.</dd>
+<dt>OAuth</dt><dd>"Sign in with Google". You never see the password, a trusted provider confirms the person.</dd>
+<dt>Roles</dt><dd>Customer, staff, admin. The rule that matters: the server checks the role on every request. Hiding a menu item is not security.</dd>
+<dt>Session expiry and logout</dt><dd>Sessions must end, and logout must actually destroy the session on the server, not just clear the screen.</dd>
+<dt>Password reset</dt><dd>Time-limited single-use links. The most commonly broken flow on small sites, and a favourite target.</dd>
+<dt>Row level security</dt><dd>Database rules that say "this user may only read their own rows". If the database is public-facing, this is mandatory, not optional.</dd>
+</dl>
+</section>
+
+<section id="s11">
+<h2>11 · Payments</h2>
+<p class="lead">Money is the one place where guessing costs real rupees.</p>
+<dl>
+<dt>Gateway</dt><dd>Razorpay, Stripe, PayU. They handle the card, the bank and the compliance. You never touch card numbers.</dd>
+<dt>PCI DSS</dt><dd>The rulebook for handling card data. Using a gateway means you avoid almost all of it. Storing card numbers yourself is never acceptable for a small studio.</dd>
+<dt>Order creation on the server</dt><dd>The amount must be calculated and locked on the server. If the browser sends the price, anyone can send one rupee.</dd>
+<dt>Webhook</dt><dd>The gateway telling your server "this payment succeeded". This, not the browser redirect, is the truth.</dd>
+<dt>Signature verification</dt><dd>Checking the webhook really came from the gateway. Without it, anyone can fake a successful payment.</dd>
+<dt>Idempotency</dt><dd>Handling the same webhook twice without creating two orders. Gateways retry, so this always happens eventually.</dd>
+<dt>Payment states</dt><dd>Created, authorised, captured, failed, refunded, disputed. Real stores track all of them, not just success.</dd>
+<dt>UPI and netbanking</dt><dd>In India, most customers pay by UPI. A checkout that only offers cards loses most of the market.</dd>
+<dt>Settlement and fees</dt><dd>Money arrives after a delay, minus a fee. Set expectations with the client in writing before launch.</dd>
+</dl>
+</section>
+<section id="s12">
+<h2>12 · Security</h2>
+<p class="lead">Not "make it unhackable" — that does not exist. Make it not worth attacking, and not expensive when it fails.</p>
+<dl>
+<dt>HTTPS everywhere</dt><dd>Encrypts traffic. Free, automatic, no reason to skip.</dd>
+<dt>XSS</dt><dd>Someone gets their own code to run on your page, then steals a session or a form. Prevented by escaping output and never injecting raw input into HTML.</dd>
+<dt>SQL injection</dt><dd>Input that changes your database query. Prevented by parameterised queries, always, with no exceptions.</dd>
+<dt>CSRF</dt><dd>Tricking a logged-in browser into sending a request it did not intend. Prevented by tokens and by not trusting GET for anything that changes data.</dd>
+<dt>IDOR</dt><dd>Changing an ID in the address and seeing someone else's data. The most common real-world leak. Fix: check ownership on the server, every time.</dd>
+<dt>Secrets</dt><dd>API keys must live on the server, never in the page's code. Anyone can read the page's code. If a key was ever pasted into a browser file, treat it as public and rotate it.</dd>
+<dt>Security headers</dt><dd>Instructions the server sends the browser: CSP, HSTS, X-Frame-Options. Cheap to add, they block whole classes of attack.</dd>
+<dt>CORS</dt><dd>The rule about which sites may call your API from a browser. Misconfigured, it either breaks everything or allows everyone.</dd>
+<dt>Exposed files</dt><dd><code>.env</code>, <code>.git</code>, database dumps, backup zips. People find these by guessing the address. Never serve them.</dd>
+<dt>Spam</dt><dd>Contact forms attract bots. A hidden honeypot field plus a rate limit stops almost all of it without annoying real people.</dd>
+<dt>What a static site actually risks</dt><dd>With no login, no database and no card data, there is almost nothing to steal. Say that plainly to clients instead of scaring them.</dd>
+</dl>
+</section>
+
+<section id="s13">
+<h2>13 · Speed</h2>
+<p class="lead">Speed is not a technical vanity metric. It is how many people stay.</p>
+<dl>
+<dt>Core Web Vitals</dt><dd>Google's three measures: LCP (how fast the main content appears), INP (how fast it responds to a tap), CLS (how much the layout jumps).</dd>
+<dt>LCP</dt><dd>Usually your hero image or heading. Fix by compressing the image, preloading it, and not lazy-loading it.</dd>
+<dt>INP</dt><dd>Delay between tapping and seeing a response. Caused by heavy JavaScript and long tasks.</dd>
+<dt>CLS</dt><dd>Things moving as the page loads: images without reserved space, ads, fonts swapping. Feels broken even when nothing is.</dd>
+<dt>Lab vs field data</dt><dd>Lighthouse gives lab numbers on your machine. Field data is what real visitors actually experienced. They are not the same and must never be quoted as if they were.</dd>
+<dt>Page weight</dt><dd>Total megabytes downloaded. Under 1MB is a healthy target for a local business site. Over 3MB and phones on 4G struggle.</dd>
+<dt>Critical CSS</dt><dd>Only the styling needed for the first screen, loaded first. The rest follows.</dd>
+<dt>Preload and preconnect</dt><dd>Hints telling the browser what to fetch earlier. Small gains, real ones.</dd>
+<dt>Compression</dt><dd>Brotli or gzip on text files. Free 70% savings, usually one setting on the host.</dd>
+<dt>Measuring honestly</dt><dd>Never report a Lighthouse score as real-user speed. Label it LAB, and say INP is not available from lab tests.</dd>
+</dl>
+</section>
+
+<section id="s14">
+<h2>14 · Search (SEO)</h2>
+<p class="lead">Mostly not tricks. Mostly saying clearly what the page is about.</p>
+<dl>
+<dt>Title tag</dt><dd>The blue line in Google. The single strongest on-page signal. "Welcome to our website" is a wasted slot.</dd>
+<dt>Meta description</dt><dd>The grey text under it. Does not affect ranking much, decides whether people click.</dd>
+<dt>Headings</dt><dd>One main heading per page, describing the thing. Not five competing ones.</dd>
+<dt>Indexing</dt><dd>Google must be allowed to read the page. <code>robots.txt</code> and a <code>noindex</code> tag both control this. A demo should be noindex, a client site must not be.</dd>
+<dt>Sitemap</dt><dd>A list of your pages so Google finds them all. Generate it, submit it once.</dd>
+<dt>Canonical</dt><dd>Tells Google which address is the real one when the same page is reachable two ways.</dd>
+<dt>Structured data</dt><dd>Machine-readable labels for a business, product, review or FAQ. This is what produces rich results in search.</dd>
+<dt>Local SEO</dt><dd>For your clients this matters more than anything: Google Business Profile, correct name, address, phone, hours, photos, reviews. A local business site without a claimed profile is invisible.</dd>
+<dt>Backlinks</dt><dd>Other sites linking to you. Slow, real, and not something you can fake for long.</dd>
+<dt>hreflang</dt><dd>Telling Google "this page is the Hindi version, that one is English". Only needed for multi-language sites, and almost always done wrong when it is done at all.</dd>
+</dl>
+</section>
+<section id="s15">
+<h2>15 · Accessibility</h2>
+<p class="lead">Making the site usable by people who are not you, on a device that is not yours. It is also the law in many places.</p>
+<dl>
+<dt>WCAG</dt><dd>The international guideline set. Levels A, AA, AAA. AA is the usual practical target.</dd>
+<dt>Keyboard</dt><dd>Every action must be reachable and visible using Tab and Enter alone. Test it by unplugging the mouse for five minutes.</dd>
+<dt>Focus</dt><dd>A visible outline on whatever is currently selected. Removing it without replacing it is one of the most common accessibility failures.</dd>
+<dt>Screen readers</dt><dd>Software that reads the page aloud. It depends entirely on your headings, labels and alt text being correct.</dd>
+<dt>ARIA</dt><dd>Extra labels for things HTML cannot describe. The first rule of ARIA is not to use it when real HTML would do.</dd>
+<dt>Contrast</dt><dd>Light grey text on white is unreadable for many people and for everyone in sunlight.</dd>
+<dt>Touch targets</dt><dd>Anything tappable should be at least 44 by 44 pixels. Small links on phones are a real usability failure.</dd>
+<dt>Reduced motion</dt><dd>Some people get physically ill from animation. <code>prefers-reduced-motion</code> is a setting you must respect.</dd>
+<dt>Labels</dt><dd>Every input needs a visible label. A placeholder inside the box is not a label, it disappears as soon as typing starts.</dd>
+</dl>
+</section>
+
+<section id="s16">
+<h2>16 · Analytics</h2>
+<p class="lead">Knowing what actually happens, without lying to yourself or to the client.</p>
+<dl>
+<dt>GA4</dt><dd>Google Analytics. Tracks visits, sources, and events you define.</dd>
+<dt>Meta Pixel</dt><dd>Reports visits and actions back to Facebook for ad targeting. Needs consent in many countries.</dd>
+<dt>Events</dt><dd>The useful part: button clicks, form submissions, calls. Pageviews alone tell you nothing about whether the site works.</dd>
+<dt>Conversion</dt><dd>The one action that matters for that business: a call, a WhatsApp message, a booking. Define it before launch, not after.</dd>
+<dt>Consent</dt><dd>Permission before tracking. Required in the EU, increasingly expected everywhere. A banner is not enough if it pre-checks everything.</dd>
+<dt>Server-side tracking</dt><dd>Recording events from your server instead of the browser, which ad blockers cannot strip. Growing fast, more complex.</dd>
+<dt>Privacy</dt><dd>Do not collect what you do not need. Every field you store is a liability you now own.</dd>
+</dl>
+</section>
+
+<section id="s17">
+<h2>17 · Domains and email</h2>
+<p class="lead">The invisible plumbing. This is where most "my email went to spam" mysteries live.</p>
+<dl>
+<dt>Registrar</dt><dd>Where you buy the domain. Buy it in the client's name, always, with their email as the owner contact.</dd>
+<dt>DNS records</dt><dd>A small table at the registrar that decides where everything points. Four types matter: A (to an address), CNAME (to another name), MX (email servers), TXT (verification and email security).</dd>
+<dt>Nameservers</dt><dd>Which company is allowed to edit that table. Moving hosting often means changing these.</dd>
+<dt>TTL</dt><dd>How long the world caches a DNS answer. Lower it before a planned migration, not after.</dd>
+<dt>SPF</dt><dd>A TXT record listing who may send email as your domain. One record only, and it is easy to break.</dd>
+<dt>DKIM</dt><dd>A cryptographic signature proving an email really came from your domain.</dd>
+<dt>DMARC</dt><dd>The policy telling receivers what to do when SPF or DKIM fails. Without it, anyone can spoof the client's address.</dd>
+<dt>Business email</dt><dd>Google Workspace or Zoho on the client's domain. Set up in their name, with 2FA on.</dd>
+<dt>Propagation</dt><dd>DNS changes take hours to spread worldwide. Never promise "it will be live in five minutes".</dd>
+<dt>Redirects</dt><dd>301 permanent, 302 temporary. A site move without correct redirects loses every ranking it had.</dd>
+</dl>
+</section>
+
+<section id="s18">
+<h2>18 · Git and going live</h2>
+<p class="lead">How work is saved, and how it reaches the world.</p>
+<dl>
+<dt>Git</dt><dd>Version history for files. Every change is recorded and can be undone. Not optional once more than one person or one week is involved.</dd>
+<dt>Repository</dt><dd>The project's history, usually on GitHub. Public or private.</dd>
+<dt>Commit</dt><dd>One saved change with a message explaining why.</dd>
+<dt>Branch</dt><dd>A parallel copy to try something without breaking the working version.</dd>
+<dt>Deployment</dt><dd>Pushing files to the server that serves them. Can be manual or automatic.</dd>
+<dt>Static hosting</dt><dd>GitHub Pages, Netlify, Vercel, Cloudflare Pages. Free for small sites, with HTTPS included. This is what you should be using for client one-pagers.</dd>
+<dt>CI/CD</dt><dd>Automatically running checks and publishing when code changes. Useful, not needed for a five-page site.</dd>
+<dt>Staging</dt><dd>A private copy of the site to test changes before the public sees them.</dd>
+<dt>Rollback</dt><dd>Going back to the previous working version quickly. Know how to do this before you need it.</dd>
+</dl>
+</section>
+<section id="s19">
+<h2>19 · Testing</h2>
+<p class="lead">The difference between "it looks fine on my phone" and knowing.</p>
+<dl>
+<dt>Widths</dt><dd>Check at least 320, 390, 768 and 1440. The failure is almost always at 320 or right at a breakpoint.</dd>
+<dt>Overflow check</dt><dd>One number tells you: does the page scroll sideways? If yes, one element is too wide.</dd>
+<dt>Console</dt><dd>Open developer tools and read errors. A page can look perfect and be broken underneath.</dd>
+<dt>Link check</dt><dd>Every link, including the ones nobody clicks. Broken links are the cheapest quality signal to lose.</dd>
+<dt>Forms</dt><dd>Submit empty, submit wrong, submit right. Check the error messages actually say something useful.</dd>
+<dt>Lighthouse</dt><dd>Chrome's audit for speed, accessibility and SEO. Useful, lab-only, never real-user data.</dd>
+<dt>axe</dt><dd>An automated accessibility scanner. It catches maybe a third of real problems, so passing it proves little on its own.</dd>
+<dt>Playwright</dt><dd>A tool that drives a real browser and takes screenshots automatically. This is how you check six widths in one command instead of by hand.</dd>
+<dt>Real device</dt><dd>Eventually, one real Android phone and one real iPhone. Emulators lie about fonts, scrolling and touch.</dd>
+</dl>
+</section>
+
+<section id="s20">
+<h2>20 · Debugging</h2>
+<p class="lead">The skill that separates people who fix things from people who guess.</p>
+<dl>
+<dt>DevTools</dt><dd>Right-click, Inspect. The single most important tool in this entire document.</dd>
+<dt>Elements panel</dt><dd>See the HTML and the computed CSS. Hover an element to see its box, padding and margin.</dd>
+<dt>Console</dt><dd>Errors, and a place to run small experiments.</dd>
+<dt>Network panel</dt><dd>Every file the page downloads, its size, and what failed. This is where you find the 3MB image and the broken request.</dd>
+<dt>Device mode</dt><dd>Simulates phone widths. Good for layout, unreliable for real performance.</dd>
+<dt>Bisect</dt><dd>When something breaks and you do not know why, remove half, test, repeat. Fast and always works.</dd>
+<dt>Read the error</dt><dd>Errors usually say exactly what is wrong, in a line number. Beginners skip the message and guess. Do the opposite.</dd>
+<dt>View source</dt><dd>Ctrl+U on any site. The fastest way to learn how something was built.</dd>
+</dl>
+</section>
+
+<section id="s21" class="rare">
+<h2>21 · Once in 100 sites <span class="tag">the rare list</span></h2>
+<p class="lead">These are real, they exist, and most designers meet them years in. You now know them before you meet them.</p>
+<dl>
+<dt>Content Security Policy</dt><dd>A header listing exactly which scripts may run. Stops injected code dead. Breaks a site instantly if wrong, which is why people fear it.</dd>
+<dt>HSTS</dt><dd>Tells browsers "never use plain HTTP for this domain again". One-way door: hard to undo, so turn it on deliberately.</dd>
+<dt>CAA records</dt><dd>DNS records saying which certificate authorities may issue certificates for the domain. Stops someone else getting a valid certificate for it.</dd>
+<dt>DNSSEC</dt><dd>Cryptographically signing DNS answers so they cannot be forged in transit. Rare, fiddly, genuinely protective.</dd>
+<dt>Webhook idempotency</dt><dd>Gateways retry. Without a guard, one payment creates three orders.</dd>
+<dt>Race condition</dt><dd>Two people buy the last item at the same moment. Needs a database-level lock, not an if-statement in the browser.</dd>
+<dt>Optimistic UI</dt><dd>Showing the result before the server confirms it, then quietly correcting. Feels instant, can lie for a second.</dd>
+<dt>Skeleton screens</dt><dd>Grey shapes in the layout of the content that is loading. Feels much faster than a spinner.</dd>
+<dt>Empty states</dt><dd>What a cart or list looks like with nothing in it. Almost always forgotten, always seen.</dd>
+<dt>Focus trap</dt><dd>Keeping keyboard focus inside an open menu or modal. Without it, Tab wanders off behind the overlay.</dd>
+<dt>Skip link</dt><dd>A hidden "skip to content" link for keyboard users. Invisible until tabbed to.</dd>
+<dt>Print stylesheet</dt><dd>Making the page print sensibly: no navigation, no dark background, readable text. Rare, and a quiet mark of craft.</dd>
+<dt>RTL and i18n</dt><dd>Right-to-left languages and translated interfaces. Changes the entire layout direction, not just the words.</dd>
+<dt>srcset with art direction</dt><dd>Not just a smaller crop, a different crop for phones. The <code>picture</code> element exists for this.</dd>
+<dt>Service worker</dt><dd>A script that runs behind the page, enabling offline use and instant repeat visits. Powerful, easy to ship a stale broken version with.</dd>
+<dt>PWA</dt><dd>Making a website installable to a phone home screen. Rarely worth it for a local business.</dd>
+<dt>Feature flags</dt><dd>Turning features on and off without deploying. Standard in teams, unknown in studios.</dd>
+<dt>A/B testing</dt><dd>Showing two versions to different visitors and measuring. Needs real traffic to mean anything.</dd>
+<dt>Uptime monitoring</dt><dd>An outside service that pings the site and alerts you when it is down. Cheap insurance.</dd>
+<dt>Error tracking</dt><dd>Sentry and similar. Catches JavaScript errors real visitors hit, which you would otherwise never know about.</dd>
+<dt>Load testing</dt><dd>Simulating many visitors at once to find where it falls over. Matters for a launch, not for a salon.</dd>
+<dt>Cache invalidation</dt><dd>Making the CDN forget an old file. The classic hard problem, and the cause of the stale-CSS bug you saw on the DETECTA store.</dd>
+<dt>Database migration rollback</dt><dd>Undoing a schema change safely. Nobody plans it until the first time it is needed urgently.</dd>
+<dt>Dependency audit</dt><dd>Checking that the packages you installed do not have known holes. One command, almost never run.</dd>
+<dt>Subresource integrity</dt><dd>A hash on an external script so the browser refuses a tampered copy.</dd>
+<dt>Brotli vs gzip</dt><dd>Two compression methods. Brotli is better and usually one checkbox.</dd>
+<dt>HTTP/2 and HTTP/3</dt><dd>Newer versions of the protocol that carry pages faster. Usually the host's job, not yours.</dd>
+<dt>Email deliverability</dt><dd>SPF, DKIM and DMARC together, plus domain reputation. The reason a perfectly written email lands in spam.</dd>
+<dt>Blacklist monitoring</dt><dd>Checking whether the domain has been flagged for spam. Rare, and it can silently kill all client email.</dd>
+<dt>Wildcard and multi-domain certificates</dt><dd>One certificate covering many subdomains or names. Saves work at scale, confusing to set up once.</dd>
+<dt>Mixed content</dt><dd>An HTTPS page loading an HTTP image or script. The padlock disappears and browsers may block the file outright.</dd>
+<dt>Cookie consent and DPDP</dt><dd>India's data protection law and the EU's GDPR both change what you may collect and store. Rare in studios, unavoidable once a client asks.</dd>
+<dt>Honeytokens</dt><dd>A fake credential planted where only an intruder would look. If it is ever used, you know you have been breached.</dd>
+<dt>WAF and bot protection</dt><dd>A filter in front of the site that blocks known attack patterns and scrapers. Usually the host's feature.</dd>
+<dt>Edge caching rules</dt><dd>Deciding per file type how long the CDN may keep it. The difference between a fast site and a confusing one.</dd>
+<dt>Progressive hydration</dt><dd>Making parts of a page interactive in stages instead of all at once. Advanced React territory.</dd>
+<dt>Virtual scrolling</dt><dd>Rendering only the rows visible on screen when there are thousands. Rare, and essential when it is needed.</dd>
+<dt>Debounce and throttle</dt><dd>Not running a function on every keystroke or scroll pixel. Small words, big effect on feel.</dd>
+<dt>Intersection Observer</dt><dd>The modern, efficient way to know when something scrolls into view. Replaces scroll listeners that used to melt phones.</dd>
+<dt>ARIA live regions</dt><dd>Telling a screen reader to announce something that changed without a page reload, like "item added to cart".</dd>
+<dt>Accessibility tree</dt><dd>What the screen reader actually sees, which is not the same as your HTML. The only way to audit it is to use one.</dd>
+<dt>Colour blindness testing</dt><dd>Checking the design still works without red and green. Around one in twelve men cannot separate them.</dd>
+</dl>
+</section>
+
+<section id="s22">
+<h2>22 · What you actually need</h2>
+<p class="lead">All of the above is the map. This is the route. You do not need to learn it in order, and you do not need most of it this year.</p>
+<h3>Now — this month</h3>
+<ul>
+<li>HTML structure and CSS layout. Flexbox and Grid, nothing more.</li>
+<li>The box model, the gutter rule, and the overflow check.</li>
+<li>Reading a page's source and using DevTools Elements and Network.</li>
+<li>Static hosting, a domain, HTTPS. That is a complete working site.</li>
+</ul>
+<h3>Next — three months</h3>
+<ul>
+<li>Enough JavaScript for menus, forms and a cart in localStorage.</li>
+<li>SEO basics: title, description, headings, Business Profile, sitemap.</li>
+<li>Performance basics: image compression, lazy loading, font loading.</li>
+<li>Testing at four widths with Playwright, and reading the console.</li>
+</ul>
+<h3>When a client needs it</h3>
+<ul>
+<li>Payments and webhooks, when there is a real shop.</li>
+<li>Logins and databases, when there are real accounts.</li>
+<li>Email deliverability, when the client's email starts going to spam.</li>
+</ul>
+<div class="callout">
+<p><strong>The honest part.</strong> Nobody knows all of this. Not the person who wrote the framework, not the studio with the award. What professionals have is the map — they know a thing exists, roughly what it does, and where to look it up. That is the whole difference between feeling small and feeling in control.</p>
+<p>You now have the map. When a client says a word you do not recognise, come back to this page, find it, and you are level again.</p>
+</div>
+</section>
+
+<footer>
+<p>Written for Arshdeep · 17 December 2026 · every term here is real and used in the industry.</p>
+<p>Nothing in this document is a guess. Where something cannot be known without testing, it says so.</p>
+</footer>
+</div>
+<a class="top" href="#s1">Top</a>
+</body>
+</html>
