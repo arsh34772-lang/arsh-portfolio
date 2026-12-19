@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ARSH.VISUALS — websites for businesses that live on their phone</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23060606%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23F3C64F%27/%3E%3C/svg%3E">
 <meta name="description" content="Arshdeep, a designer in Ludhiana. One page that answers what a customer asks at eleven at night: rates, hours, photos, and one tap to WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,7 +102,34 @@ body.no-motion .rv{opacity:1;transform:none}
   html{scroll-behavior:auto}
   .ribbon{display:none}
 }
+/* ===== colour depth: warm copper over near-black, lines untouched ===== */
+:root{--gold:#F3C64F;--gold-l:#F8D97A;--copper:#E0872F;--warm:#F1EEE7}
+.page::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(58% 42% at 80% 4%,rgba(224,135,47,.16),transparent 70%),
+            radial-gradient(46% 34% at 10% 46%,rgba(243,198,79,.08),transparent 72%),
+            linear-gradient(180deg,#080706 0%,#060606 52%,#050404 100%)}
+.btn{min-height:52px;padding:15px 26px;border-radius:9px;font-size:15.5px;letter-spacing:.01em;
+ position:relative;isolation:isolate;will-change:transform;
+ transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .22s,border-color .22s,background .22s}
+.btn--p{background:linear-gradient(180deg,#F8D97A 0%,#F3C64F 44%,#E0872F 100%);color:#0A0A0A;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.2),0 10px 26px -12px rgba(224,135,47,.8)}
+.btn--p:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(0,0,0,.22),0 18px 44px -14px rgba(243,198,79,.95)}
+.btn--p::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+ background:radial-gradient(120px 70px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.5),transparent 70%);
+ transition:opacity .2s}
+.btn--p:hover::after{opacity:1}
+.btn--g{background:rgba(241,238,231,.045);border-color:rgba(241,238,231,.26)}
+.btn--g:hover{border-color:rgba(243,198,79,.6);background:rgba(243,198,79,.08);box-shadow:0 12px 30px -18px rgba(243,198,79,.6)}
+.btn:active{transform:translateY(1px) scale(.985)}
+.btn__arw{width:17px;height:17px;flex:none;transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.btn:hover .btn__arw{transform:translateX(4px)}
+.btn--sm{min-height:46px;padding:12px 18px;font-size:14px}
+.tendrils{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70;opacity:0;transition:opacity .28s}
+.tendrils.on{opacity:1}
+.tendrils path{fill:none;stroke-linecap:round}
+@media (hover:none),(prefers-reduced-motion:reduce){.tendrils{display:none}}
 </style>
+
 </head>
 <body>
 <div class="ribbon" aria-hidden="true">
@@ -133,8 +161,8 @@ body.no-motion .rv{opacity:1;transform:none}
   <h1>The shop shuts at nine. The search happens at <em>eleven</em>.</h1>
   <p>Someone in your area opens their phone, looks for what you sell, and decides in four minutes. I build the one page they land on: rates, hours, photos, and one tap to WhatsApp. Made in Ludhiana.</p>
   <div class="hero__cta">
-    <a class="btn btn--p btn--stack" href="#work">See the work</a>
-    <a class="btn btn--g btn--stack" href="https://wa.me/916283970879?text=Hi%20Arshdeep%2C%20I%20want%20a%20page%20for%20my%20business." target="_blank" rel="noopener">Start a page</a>
+    <a class="btn btn--p btn--stack" href="#work">See the work<svg class="btn__arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn--g btn--stack" href="https://wa.me/916283970879?text=Hi%20Arshdeep%2C%20I%20want%20a%20page%20for%20my%20business." target="_blank" rel="noopener">Start a page<svg class="btn__arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
   </div>
 </div></section>
 
@@ -195,7 +223,7 @@ body.no-motion .rv{opacity:1;transform:none}
   <h2 class="rv">Send me your shop name and I will show you the page.</h2>
   <p class="rv">No cost to look. If you like it, we talk about the rest.</p>
   <div class="hero__cta rv">
-    <a class="btn btn--p btn--stack" href="https://wa.me/916283970879?text=Hi%20Arshdeep%2C%20my%20shop%20is%20____%20and%20I%20want%20a%20page." target="_blank" rel="noopener">Message me on WhatsApp</a>
+    <a class="btn btn--p btn--stack" href="https://wa.me/916283970879?text=Hi%20Arshdeep%2C%20my%20shop%20is%20____%20and%20I%20want%20a%20page." target="_blank" rel="noopener">Message me on WhatsApp<svg class="btn__arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
     <a class="btn btn--g btn--stack" href="tel:+916283970879">Call +91 62839 70879</a>
   </div>
 </div></section>
@@ -232,5 +260,115 @@ body.no-motion .rv{opacity:1;transform:none}
   }
 })();
 </script>
+<svg class="tendrils" aria-hidden="true"><g id="tg"></g></svg>
+<script>
+/* Symbiote CTA: when the pointer comes near a button, a tendril reaches out,
+   takes hold of the cursor and draws the button toward it. Eases in, lets go slowly. */
+(function () {
+  var coarse = window.matchMedia('(pointer:coarse)').matches;
+  var calm = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if (coarse || calm) return;
+
+  var svg = document.querySelector('.tendrils');
+  var g = document.getElementById('tg');
+  if (!svg || !g) return;
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var RADIUS = 185;   /* how far the tendril reaches */
+  var PULL = 0.24;    /* how far the button leans toward the cursor */
+
+  var items = [].slice.call(document.querySelectorAll('.btn')).map(function (el) {
+    var glow = document.createElementNS(NS, 'path');
+    glow.setAttribute('stroke', 'rgba(243,198,79,.30)');
+    glow.setAttribute('stroke-width', '6');
+    glow.style.filter = 'blur(5px)';
+    var core = document.createElementNS(NS, 'path');
+    core.setAttribute('stroke', '#F3C64F');
+    core.setAttribute('stroke-width', '2');
+    var tip = document.createElementNS(NS, 'circle');
+    tip.setAttribute('fill', '#F8D97A');
+    g.appendChild(glow); g.appendChild(core); g.appendChild(tip);
+    return { el: el, glow: glow, core: core, tip: tip, s: 0, was: 0 };
+  });
+
+  var mx = -9999, my = -9999, running = false, seen = false;
+
+  function frame() {
+    var any = false;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var r = it.el.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var dx = mx - cx, dy = my - cy;
+      var d = Math.sqrt(dx * dx + dy * dy) || 1;
+      var target = d < RADIUS ? 1 - d / RADIUS : 0;
+
+      /* ease in fast, let go slow: the "thora thora" feel */
+      var k = target > it.s ? 0.20 : 0.09;
+      it.s += (target - it.s) * k;
+      if (it.s < 0.002) it.s = 0;
+      if (it.s > 0.001) any = true;
+
+      var s = it.s;
+      it.el.style.transform = s > 0.001
+        ? 'translate(' + (dx * PULL * s).toFixed(1) + 'px,' + (dy * PULL * s).toFixed(1) + 'px)'
+        : '';
+
+      if (s <= 0.001) {
+        it.glow.setAttribute('d', '');
+        it.core.setAttribute('d', '');
+        it.tip.setAttribute('r', '0');
+        continue;
+      }
+
+      /* start the tendril on the button edge facing the cursor */
+      var ux = dx / d, uy = dy / d;
+      var halfW = r.width / 2, halfH = r.height / 2;
+      var tx = Math.abs(ux) > 1e-4 ? halfW / Math.abs(ux) : 1e9;
+      var ty = Math.abs(uy) > 1e-4 ? halfH / Math.abs(uy) : 1e9;
+      var edge = Math.min(tx, ty);
+      var sx = cx + ux * edge, sy = cy + uy * edge;
+
+      /* bowed control point so the strand bends like a limb, not a stick */
+      var wob = Math.sin(Date.now() / 280 + i) * 9 * s + 20 * s;
+      var c1x = (sx + mx) / 2 + (-uy) * wob;
+      var c1y = (sy + my) / 2 + (ux) * wob;
+      var dd = 'M' + sx.toFixed(1) + ' ' + sy.toFixed(1) +
+               ' Q' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) +
+               ' ' + mx.toFixed(1) + ' ' + my.toFixed(1);
+
+      it.glow.setAttribute('d', dd);
+      it.core.setAttribute('d', dd);
+      it.glow.setAttribute('stroke-width', (2 + 9 * s).toFixed(2));
+      it.core.setAttribute('stroke-width', (0.5 + 2.4 * s).toFixed(2));
+      it.tip.setAttribute('cx', mx.toFixed(1));
+      it.tip.setAttribute('cy', my.toFixed(1));
+      it.tip.setAttribute('r', (1.2 + 4.6 * s).toFixed(2));
+    }
+    if (any || mx > -9999) { requestAnimationFrame(frame); }
+    else { running = false; svg.classList.remove('on'); }
+  }
+
+  function start() { if (!running) { running = true; requestAnimationFrame(frame); } }
+
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    mx = e.clientX; my = e.clientY;
+    if (!seen) { seen = true; svg.classList.add('on'); }
+    /* pointer light inside the primary buttons */
+    var t = e.target.closest && e.target.closest('.btn--p');
+    if (t) {
+      var b = t.getBoundingClientRect();
+      t.style.setProperty('--mx', (e.clientX - b.left) + 'px');
+      t.style.setProperty('--my', (e.clientY - b.top) + 'px');
+    }
+    start();
+  }, { passive: true });
+
+  document.addEventListener('pointerleave', function () { mx = my = -9999; start(); });
+  window.addEventListener('blur', function () { mx = my = -9999; start(); });
+})();
+</script>
+
 </body>
 </html>
