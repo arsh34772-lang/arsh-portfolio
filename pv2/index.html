@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARSH.VISUALS — websites for businesses that live on their phone</title>
+<meta name="description" content="Arshdeep, a designer in Ludhiana. One page that answers what a customer asks at eleven at night: rates, hours, photos, and one tap to WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060606; --ink:#F1EEE7; --muted:#8E887F; --dim:#6B665F;
+  --gold:#F3C64F; --line:rgba(241,238,231,.11);
+  --disp:"Archivo",system-ui,sans-serif; --body:"Inter Tight",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding-inline:clamp(22px,5vw,56px)}
+
+/* ---------- ribbon ---------- */
+.ribbon{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ribbon svg{position:absolute;top:-10%;left:50%;transform:translateX(-50%);width:min(1500px,180vw);height:120vh}
+.ribbon__glow{fill:none;stroke:var(--gold);stroke-width:26;opacity:.10;filter:blur(26px)}
+.ribbon__core{fill:none;stroke:url(#g);stroke-width:2.2;stroke-linecap:round;opacity:.85}
+.ribbon__thin{fill:none;stroke:var(--gold);stroke-width:1;opacity:.28}
+.page{position:relative;z-index:1}
+
+/* ---------- header ---------- */
+.hdr{position:relative;z-index:3;padding-block:22px}
+.hdr__in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:inline-flex;align-items:center;gap:9px;font-family:var(--disp);font-weight:700;font-size:clamp(15px,4.2vw,17px);letter-spacing:.02em}
+.logo i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:block}
+.hdr__r{display:flex;align-items:center;gap:clamp(12px,3vw,26px)}
+.hdr__loc{font-size:13px;color:var(--muted);letter-spacing:.02em}
+@media(max-width:560px){.hdr__loc{display:none}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:13px 22px;border-radius:4px;font-family:var(--disp);font-weight:600;font-size:15px;border:1px solid transparent;transition:background .16s,border-color .16s,transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn--p{background:var(--gold);color:#0A0A0A}
+.btn--p:hover{background:#F7D473}
+.btn--g{border-color:rgba(241,238,231,.22);color:var(--ink)}
+.btn--g:hover{border-color:rgba(241,238,231,.5)}
+.btn--sm{min-height:44px;padding:11px 16px;font-size:13.5px}
+@media(max-width:600px){.btn--stack{width:100%}}
+
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(48px,11vh,120px) clamp(56px,12vh,110px)}
+.hero h1{font-family:var(--disp);font-weight:600;font-size:clamp(34px,8.4vw,74px);line-height:1.02;letter-spacing:-.035em;margin:0 0 22px;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:clamp(16px,4.2vw,19px);color:var(--muted);max-width:46ch;margin:0 0 30px}
+.hero__cta{display:flex;flex-wrap:wrap;gap:11px}
+
+/* ---------- section heads ---------- */
+.sec{padding-block:clamp(48px,9vh,92px)}
+.sec__h{font-family:var(--disp);font-weight:600;font-size:clamp(24px,5.4vw,38px);letter-spacing:-.03em;line-height:1.1;margin:0 0 14px;max-width:20ch}
+.sec__p{color:var(--muted);margin:0 0 clamp(28px,5vw,44px);max-width:52ch;font-size:clamp(15px,3.9vw,17px)}
+
+/* ---------- work ---------- */
+.work{display:flex;flex-direction:column;gap:clamp(36px,6vw,64px)}
+.card{display:block;border-top:1px solid var(--line);padding-top:18px}
+.card__top{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:16px}
+.card__t{font-family:var(--disp);font-weight:600;font-size:clamp(19px,4.6vw,26px);letter-spacing:-.02em;margin:0}
+.card__tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.card__img{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0D0D0E}
+.card__img img{width:100%;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+.card:hover .card__img img{transform:scale(1.02)}
+.card__meta{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;font-size:14px;color:var(--muted)}
+.card__go{color:var(--gold);font-weight:600;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.card__go svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- do ---------- */
+.do{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+@media(min-width:720px){.do{grid-template-columns:repeat(3,1fr)}}
+.do div{background:var(--bg);padding:clamp(22px,4vw,30px)}
+.do b{display:block;font-family:var(--disp);font-size:17px;margin-bottom:8px}
+.do p{margin:0;color:var(--muted);font-size:15px}
+
+/* ---------- facts ---------- */
+.facts{display:grid;gap:clamp(18px,4vw,28px);margin-top:clamp(30px,5vw,44px)}
+@media(min-width:720px){.facts{grid-template-columns:repeat(3,1fr)}}
+.fact b{display:block;font-family:var(--disp);font-size:clamp(26px,6vw,34px);letter-spacing:-.03em;color:var(--gold);margin-bottom:6px}
+.fact span{color:var(--muted);font-size:15px}
+
+/* ---------- end ---------- */
+.end{padding-block:clamp(56px,11vh,110px);border-top:1px solid var(--line);margin-top:clamp(48px,9vh,90px)}
+.end h2{font-family:var(--disp);font-weight:600;font-size:clamp(28px,7vw,54px);line-height:1.04;letter-spacing:-.035em;margin:0 0 18px;max-width:18ch}
+.end p{color:var(--muted);margin:0 0 28px;max-width:44ch;font-size:clamp(15px,3.9vw,17px)}
+.foot{border-top:1px solid var(--line);padding-block:26px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--dim)}
+.foot a:hover{color:var(--ink)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px)}
+body.no-motion .rv{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+  .ribbon{display:none}
+}
+</style>
+</head>
+<body>
+<div class="ribbon" aria-hidden="true">
+  <svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMin slice">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3C64F" stop-opacity="0"/>
+      <stop offset=".28" stop-color="#F3C64F"/>
+      <stop offset=".72" stop-color="#F3C64F"/>
+      <stop offset="1" stop-color="#F3C64F" stop-opacity="0"/>
+    </linearGradient></defs>
+    <path class="ribbon__glow" d="M560 -80 C 380 200, 700 420, 470 660 C 250 890, 560 1010, 430 1260"/>
+    <path class="ribbon__core" id="rc" d="M560 -80 C 380 200, 700 420, 470 660 C 250 890, 560 1010, 430 1260"/>
+    <path class="ribbon__thin" d="M600 -60 C 430 210, 740 430, 505 665"/>
+  </svg>
+</div>
+<div class="page">
+
+<header class="hdr"><div class="wrap hdr__in">
+  <a class="logo" href="#top" aria-label="ARSH.VISUALS home"><i></i>ARSH.VISUALS</a>
+  <div class="hdr__r">
+    <span class="hdr__loc">Ludhiana, Punjab</span>
+    <a class="btn btn--p btn--sm" href="https://wa.me/916283970879?text=Hi%20Arshdeep%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">WhatsApp me</a>
+  </div>
+</div></header>
+
+<main id="top">
+
+<section class="hero"><div class="wrap">
+  <h1>The shop shuts at nine. The search happens at <em>eleven</em>.</h1>
+  <p>Someone in your area opens their phone, looks for what you sell, and decides in four minutes. I build the one page they land on: rates, hours, photos, and one tap to WhatsApp. Made in Ludhiana.</p>
+  <div class="hero__cta">
+    <a class="btn btn--p btn--stack" href="#work">See the work</a>
+    <a class="btn btn--g btn--stack" href="https://wa.me/916283970879?text=Hi%20Arshdeep%2C%20I%20want%20a%20page%20for%20my%20business." target="_blank" rel="noopener">Start a page</a>
+  </div>
+</div></section>
+
+<section class="sec" id="work"><div class="wrap">
+  <h2 class="sec__h rv">Five businesses. Five different pages.</h2>
+  <p class="sec__p rv">Each one starts from that business, not from a template. These are independent concepts built to show the shape, not live client sites.</p>
+  <div class="work">
+
+    <a class="card rv" href="https://arsh34772-lang.github.io/arsh-portfolio/concepts/vakshana-interior.html" target="_blank" rel="noopener">
+      <div class="card__top"><h3 class="card__t">Vakshana Interior</h3><span class="card__tag">Independent concept</span></div>
+      <div class="card__img"><img src="img/shot-biz.png" alt="Vakshana Interior concept page" loading="lazy"></div>
+      <div class="card__meta"><span>Interior studio · warm neutrals, project grid</span><span class="card__go">View<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+    </a>
+
+    <a class="card rv" href="https://arsh34772-lang.github.io/arsh-portfolio/concepts/opulent-infra.html" target="_blank" rel="noopener">
+      <div class="card__top"><h3 class="card__t">Opulent Infra</h3><span class="card__tag">Independent concept</span></div>
+      <div class="card__img"><img src="img/shot-realty.png" alt="Opulent Infra concept page" loading="lazy"></div>
+      <div class="card__meta"><span>Real estate · dark, one enquiry path</span><span class="card__go">View<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+    </a>
+
+    <a class="card rv" href="https://arsh-concepts.arsh34772.workers.dev/national-optical.html" target="_blank" rel="noopener">
+      <div class="card__top"><h3 class="card__t">National Optical</h3><span class="card__tag">Independent concept</span></div>
+      <div class="card__img"><img src="img/shot-ecom.png" alt="National Optical catalogue concept" loading="lazy"></div>
+      <div class="card__meta"><span>Retail catalogue · frames, lenses, enquiry</span><span class="card__go">View<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+    </a>
+
+    <a class="card rv" href="https://arsh34772-lang.github.io/arsh-portfolio/concepts/salon-11.html" target="_blank" rel="noopener">
+      <div class="card__top"><h3 class="card__t">Salon 11</h3><span class="card__tag">Independent concept</span></div>
+      <div class="card__img"><img src="img/shot-salon.png" alt="Salon 11 concept page" loading="lazy"></div>
+      <div class="card__meta"><span>Salon · price list, hours, booking</span><span class="card__go">View<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+    </a>
+
+    <a class="card rv" href="https://arsh34772-lang.github.io/arsh-portfolio/concepts-coaching/index.html" target="_blank" rel="noopener">
+      <div class="card__top"><h3 class="card__t">Coaching institute</h3><span class="card__tag">Independent concept</span></div>
+      <div class="card__img"><img src="img/shot-coach.png" alt="Coaching institute concept page" loading="lazy"></div>
+      <div class="card__meta"><span>Education · results, batches, admission</span><span class="card__go">View<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+    </a>
+
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2 class="sec__h rv">What a page has to do</h2>
+  <p class="sec__p rv">Three jobs. Everything else is decoration.</p>
+  <div class="do rv">
+    <div><b>Answer the four questions</b><p>What do you sell, what does it cost, when are you open, where are you. Before they lose interest.</p></div>
+    <div><b>Prove it is real</b><p>Your own photos, your real work, your address. Not stock people smiling at a laptop.</p></div>
+    <div><b>Open WhatsApp</b><p>One tap, message already written. No forms to fill, no waiting for an email nobody reads.</p></div>
+  </div>
+  <div class="facts">
+    <div class="fact rv"><b>One page</b><span>Not a five-page site nobody reads. One page that does the job.</span></div>
+    <div class="fact rv"><b>Seven days</b><span>From your photos and details to a link you can send.</span></div>
+    <div class="fact rv"><b>You own it</b><span>Domain and hosting in your name. I hand over the files and step off.</span></div>
+  </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2 class="rv">Send me your shop name and I will show you the page.</h2>
+  <p class="rv">No cost to look. If you like it, we talk about the rest.</p>
+  <div class="hero__cta rv">
+    <a class="btn btn--p btn--stack" href="https://wa.me/916283970879?text=Hi%20Arshdeep%2C%20my%20shop%20is%20____%20and%20I%20want%20a%20page." target="_blank" rel="noopener">Message me on WhatsApp</a>
+    <a class="btn btn--g btn--stack" href="tel:+916283970879">Call +91 62839 70879</a>
+  </div>
+</div></section>
+
+</main>
+
+<footer class="foot"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center">
+  <span>ARSH.VISUALS · Ludhiana, Punjab</span>
+  <span><a href="https://www.instagram.com/arsh.visuals001" target="_blank" rel="noopener">@arsh.visuals001</a></span>
+</div></footer>
+
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap) { document.body.classList.add('no-motion'); return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.utils.toArray('.rv').forEach(function(el){
+    gsap.to(el, { opacity:1, y:0, duration:.85, ease:'power2.out',
+      scrollTrigger:{ trigger:el, start:'top 88%', once:true } });
+  });
+
+  var rc = document.getElementById('rc');
+  if (rc) {
+    var len = rc.getTotalLength();
+    rc.style.strokeDasharray = len;
+    rc.style.strokeDashoffset = len;
+    gsap.to(rc, { strokeDashoffset: 0, ease:'none',
+      scrollTrigger:{ trigger:document.body, start:'top top', end:'bottom bottom', scrub:.6 } });
+  }
+})();
+</script>
+</body>
+</html>
