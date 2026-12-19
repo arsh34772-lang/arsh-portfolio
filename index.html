@@ -615,6 +615,19 @@ h1,h2,h3,h4,.sec__h,.final__h,.brand__t,.plan__p,.stat b{font-family:var(--disp)
 .shots img{width:100%;height:auto;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top center}
 .shots figcaption{padding:10px 12px;font-size:12.5px;color:var(--muted);border-top:1px solid #1B231E}
 @media(max-width:760px){.shots{grid-template-columns:1fr}}
+
+/* --- mobile legibility pass: the header CTA and the phone number were too small to use --- */
+@media (max-width:600px){
+  .nav__right .btn{font-size:12.5px;min-height:44px;padding:11px 14px;letter-spacing:.02em}
+  .hc__foot{font-size:11.5px;letter-spacing:.04em}
+  .hc__foot span{white-space:nowrap}
+  .hc__tag{font-size:10px}
+  .wrow__n{font-size:11px}
+}
+@media (max-width:359px){
+  .nav__right .btn{font-size:11.5px;padding:10px 11px;gap:4px}
+  .hc__foot{font-size:10.5px}
+}
 </style>
 </head>
 <body>
@@ -663,7 +676,7 @@ h1,h2,h3,h4,.sec__h,.final__h,.brand__t,.plan__p,.stat b{font-family:var(--disp)
       <a href="#faq">Questions</a>
     </nav>
     <div class="nav__right">
-      <a class="btn btn--acc" href="https://wa.me/916283970879?text=Hi%20Arshdeep%2C%20I%20saw%20your%20site.%20My%20shop%20is%20___%20and%20we%20sell%20___." target="_blank" rel="noopener">Start a page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+      <a class="btn btn--acc" href="https://wa.me/916283970879?text=Hi%20Arshdeep%2C%20I%20saw%20your%20site.%20My%20shop%20is%20___%20and%20we%20sell%20___." target="_blank" rel="noopener">Start a page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
     </div>
   </div>
 </header>
@@ -688,10 +701,10 @@ h1,h2,h3,h4,.sec__h,.final__h,.brand__t,.plan__p,.stat b{font-family:var(--disp)
         <h1>The shop closes at nine. <span class="serif">The search doesn't.</span></h1>
         <p class="hero__sub rv">The search happens at eleven at night. I build the page that answers it.</p>
         <div class="hero__cta">
-          <a class="btn btn--acc btn--lg" href="https://wa.me/916283970879?text=Hi%20Arshdeep%2C%20I%20saw%20your%20site.%20My%20shop%20is%20___%20and%20we%20sell%20___." target="_blank" rel="noopener">Send me your shop name <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
-          <a class="btn btn--ghost btn--lg" href="#work"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>See the work</a>
+          <a class="btn btn--acc btn--lg" href="https://wa.me/916283970879?text=Hi%20Arshdeep%2C%20I%20saw%20your%20site.%20My%20shop%20is%20___%20and%20we%20sell%20___." target="_blank" rel="noopener">Send me your shop name <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+          <a class="btn btn--ghost btn--lg" href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>See the work</a>
         </div>
-        <p class="hero__trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>₹12,999. One page, seven days, domain bought in your name.</p>
+        <p class="hero__trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>₹12,999. One page, seven days, domain bought in your name.</p>
       </div>
 
       <aside class="hero__card rv">
@@ -745,22 +758,22 @@ h1,h2,h3,h4,.sec__h,.final__h,.brand__t,.plan__p,.stat b{font-family:var(--disp)
         <a class="wrow rv" href="https://arsh-portfolio-pi.vercel.app/concepts/vakshana-interior.html" target="_blank" rel="noopener">
           <span class="wrow__t">Vakshana Interior</span>
           <span class="wrow__c">Chandigarh, turnkey</span>
-          <span class="wrow__a">View concept <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <span class="wrow__a">View concept <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </a>
         <a class="wrow rv" href="https://arsh-portfolio-pi.vercel.app/concepts/salon-11.html" target="_blank" rel="noopener">
           <span class="wrow__t">Salon 11</span>
           <span class="wrow__c">Jalandhar, Model Town</span>
-          <span class="wrow__a">View concept <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <span class="wrow__a">View concept <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </a>
         <a class="wrow rv" href="https://arsh-portfolio-pi.vercel.app/concepts/opulent-infra.html" target="_blank" rel="noopener">
           <span class="wrow__t">Opulent Infra</span>
           <span class="wrow__c">Mohali, Sector 82</span>
-          <span class="wrow__a">View concept <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <span class="wrow__a">View concept <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </a>
         <a class="wrow rv" href="https://arsh-portfolio-pi.vercel.app/concepts/headmasters.html" target="_blank" rel="noopener">
           <span class="wrow__t">Headmasters</span>
           <span class="wrow__c">Jalandhar, salon</span>
-          <span class="wrow__a">View concept <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <span class="wrow__a">View concept <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </a>
       </div>
     </div>
@@ -804,12 +817,12 @@ h1,h2,h3,h4,.sec__h,.final__h,.brand__t,.plan__p,.stat b{font-family:var(--disp)
         <p class="sec__p">Every page ships with the same list. Nothing here is an add-on.</p>
       </div>
       <div class="caps">
-        <div class="cap rv"><span class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><h3>Built for a phone first</h3><p>Most of your customers arrive on a phone, at night, on data. That is the screen I design first, not the last.</p></div>
-        <div class="cap rv"><span class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 12a8.5 8.5 0 1 1-3.2-6.6"/><path d="m21 4-9 9-3-3"/></svg></span><h3>A WhatsApp button that works</h3><p>Every rate, size and photo sits next to a button that opens your chat with the product name already typed.</p></div>
-        <div class="cap rv"><span class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><h3>Maps, hours and reviews</h3><p>Directions, opening hours and your real Google rating, so he stops guessing whether you are open.</p></div>
-        <div class="cap rv"><span class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="10" r="1.8"/><path d="m4 17 5-4.5 4.5 4 3-2.5L20 17"/></svg></span><h3>Real photographs</h3><p>Your own photos, cropped and colour-graded. No stock models, no AI faces, nothing that looks fake on a shop page.</p></div>
-        <div class="cap rv"><span class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg></span><h3>Under 300KB, loads in a second</h3><p>One file, no plugins, no builder bloat. It opens on a weak signal in a shop basement.</p></div>
-        <div class="cap rv"><span class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><h3>A handover you can keep</h3><p>Signed one-page agreement and a ticked checklist. Domain, hosting and email in your name from the first day.</p></div>
+        <div class="cap rv"><span class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><h3>Built for a phone first</h3><p>Most of your customers arrive on a phone, at night, on data. That is the screen I design first, not the last.</p></div>
+        <div class="cap rv"><span class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-3.2-6.6"/><path d="m21 4-9 9-3-3"/></svg></span><h3>A WhatsApp button that works</h3><p>Every rate, size and photo sits next to a button that opens your chat with the product name already typed.</p></div>
+        <div class="cap rv"><span class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><h3>Maps, hours and reviews</h3><p>Directions, opening hours and your real Google rating, so he stops guessing whether you are open.</p></div>
+        <div class="cap rv"><span class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="10" r="1.8"/><path d="m4 17 5-4.5 4.5 4 3-2.5L20 17"/></svg></span><h3>Real photographs</h3><p>Your own photos, cropped and colour-graded. No stock models, no AI faces, nothing that looks fake on a shop page.</p></div>
+        <div class="cap rv"><span class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg></span><h3>Under 300KB, loads in a second</h3><p>One file, no plugins, no builder bloat. It opens on a weak signal in a shop basement.</p></div>
+        <div class="cap rv"><span class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><h3>A handover you can keep</h3><p>Signed one-page agreement and a ticked checklist. Domain, hosting and email in your name from the first day.</p></div>
       </div>
     </div>
   </section>
@@ -832,7 +845,7 @@ h1,h2,h3,h4,.sec__h,.final__h,.brand__t,.plan__p,.stat b{font-family:var(--disp)
             <li>Domain, hosting and email bought in your name</li>
             <li>Handover kit with agreement and checklist</li>
           </ul>
-          <a class="btn btn--acc" href="https://wa.me/916283970879?text=Hi%20Arshdeep%2C%20I%20want%20the%20%E2%82%B912%2C999%20page%20for%20my%20shop." target="_blank" rel="noopener">Start with ₹2,500 advance <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+          <a class="btn btn--acc" href="https://wa.me/916283970879?text=Hi%20Arshdeep%2C%20I%20want%20the%20%E2%82%B912%2C999%20page%20for%20my%20shop." target="_blank" rel="noopener">Start with ₹2,500 advance <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
           <p class="plan__note">50% to begin, 50% on handover. No card details ever sit on your site.</p>
         </div>
         <div class="plan rv">
@@ -888,7 +901,7 @@ h1,h2,h3,h4,.sec__h,.final__h,.brand__t,.plan__p,.stat b{font-family:var(--disp)
       <h2 class="final__h rv">Your shop is open.<br>Make the page open too.</h2>
       <p class="final__p rv">Send me the shop's name and what you sell. I will look at what is already online and tell you honestly whether a new page is worth your money.</p>
       <div class="final__cta rv">
-        <a class="btn btn--acc btn--lg" href="https://wa.me/916283970879?text=Hi%20Arshdeep%2C%20I%20saw%20your%20site.%20My%20shop%20is%20___%20and%20we%20sell%20___." target="_blank" rel="noopener">Message me on WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+        <a class="btn btn--acc btn--lg" href="https://wa.me/916283970879?text=Hi%20Arshdeep%2C%20I%20saw%20your%20site.%20My%20shop%20is%20___%20and%20we%20sell%20___." target="_blank" rel="noopener">Message me on WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
         <a class="btn btn--ghost btn--lg" href="#work">Look at the work first</a>
       </div>
       <p class="final__note rv">Replies usually within a few hours. Ludhiana, Punjab.</p>
