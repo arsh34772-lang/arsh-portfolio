@@ -25,7 +25,7 @@ a{color:inherit;text-decoration:none}
 /* ---------- ribbon ---------- */
 .ribbon{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .ribbon svg{position:absolute;top:-10%;left:50%;transform:translateX(-50%);width:min(1500px,180vw);height:120vh}
-.ribbon__glow{fill:none;stroke:var(--gold);stroke-width:26;opacity:.10;filter:blur(26px)}
+.ribbon__glow{fill:none;stroke:var(--gold);stroke-width:30;opacity:.13;filter:blur(9px)}
 .ribbon__core{fill:none;stroke:url(#g);stroke-width:2.2;stroke-linecap:round;opacity:.85}
 .ribbon__thin{fill:none;stroke:var(--gold);stroke-width:1;opacity:.28}
 .page{position:relative;z-index:1}
@@ -140,9 +140,11 @@ body.no-motion .rv{opacity:1;transform:none}
       <stop offset=".72" stop-color="#F3C64F"/>
       <stop offset="1" stop-color="#F3C64F" stop-opacity="0"/>
     </linearGradient></defs>
-    <path class="ribbon__glow" d="M560 -80 C 380 200, 700 420, 470 660 C 250 890, 560 1010, 430 1260"/>
+    <g id="rg">
+    <path class="ribbon__glow" id="rw" d="M560 -80 C 380 200, 700 420, 470 660 C 250 890, 560 1010, 430 1260"/>
     <path class="ribbon__core" id="rc" d="M560 -80 C 380 200, 700 420, 470 660 C 250 890, 560 1010, 430 1260"/>
-    <path class="ribbon__thin" d="M600 -60 C 430 210, 740 430, 505 665"/>
+    <path class="ribbon__thin" id="rt" d="M600 -60 C 430 210, 740 430, 505 665"/>
+    </g>
   </svg>
 </div>
 <div class="page">
@@ -250,13 +252,20 @@ body.no-motion .rv{opacity:1;transform:none}
       scrollTrigger:{ trigger:el, start:'top 88%', once:true } });
   });
 
-  var rc = document.getElementById('rc');
-  if (rc) {
-    var len = rc.getTotalLength();
-    rc.style.strokeDasharray = len;
-    rc.style.strokeDashoffset = len;
-    gsap.to(rc, { strokeDashoffset: 0, ease:'none',
-      scrollTrigger:{ trigger:document.body, start:'top top', end:'bottom bottom', scrub:.6 } });
+  var calm = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var strokes = ['rw','rc','rt'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  var rg = document.getElementById('rg');
+  strokes.forEach(function(el){
+    var len = el.getTotalLength();
+    el.style.strokeDasharray = len;
+    el.style.strokeDashoffset = calm ? 0 : len;
+    if (calm) return;
+    gsap.to(el, { strokeDashoffset: 0, ease:'none',
+      scrollTrigger:{ start:0, end:'max', scrub:.5 } });
+  });
+  if (rg && !calm) {
+    gsap.to(rg, { yPercent:-34, ease:'none',
+      scrollTrigger:{ start:0, end:'max', scrub:.5 } });
   }
 })();
 </script>
