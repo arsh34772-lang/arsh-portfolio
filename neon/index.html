@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arsh Studio — pages that answer at eleven at night</title>
+<meta name="description" content="Arsh Studio builds one page that answers what a customer asks at eleven at night: rates, hours, photos, and one tap to WhatsApp. Ludhiana.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23050605%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23C8F31D%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#050605;
+  --canvas-2:#090B08;
+  --lime:#C8F31D;
+  --acid:#A3E635;
+  --mint:#ECFCCB;
+  --olive:#111610;
+  --glass:rgba(20,28,18,.72);
+  --ink:#F7FAF5;
+  --body:#9BA694;
+  --dim:#6E7A68;
+  --edge:rgba(200,243,29,.14);
+  --blur:14px;
+  --sat:135%;
+  --disp:"Space Grotesk",system-ui,sans-serif;
+  --text:"Inter Tight",system-ui,sans-serif;
+  --gut:clamp(22px,5vw,56px);
+}
+*{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{margin:0;background:var(--canvas);color:var(--body);font-family:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;position:relative}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--disp);color:var(--ink);letter-spacing:-.03em;margin:0}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding-inline:var(--gut)}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+/* ================= stream layer ================= */
+.stream{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:visible}
+.stream svg{display:block;width:100%;height:100%;overflow:visible}
+.track{fill:none;stroke:var(--lime);stroke-width:1;opacity:.14}
+.active{fill:none;stroke:url(#streamGrad);stroke-width:2;stroke-linecap:round}
+.glowline{fill:none;stroke:var(--lime);stroke-width:9;opacity:.16;stroke-linecap:round}
+.hot{fill:#F4FFD0}
+.hot__halo{fill:rgba(200,243,29,.20)}
+
+/* ================= header ================= */
+.hdr{position:relative;z-index:20;padding-block:20px}
+.hdr__in{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.mark{display:inline-flex;align-items:center;gap:9px;font-family:var(--disp);font-weight:700;font-size:clamp(15px,4.2vw,17px);color:var(--ink);letter-spacing:.01em}
+.mark i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px rgba(200,243,29,.8);display:block}
+.nav{display:flex;align-items:center;gap:clamp(14px,3vw,28px);font-size:14.5px}
+.nav a{color:var(--body);transition:color .18s}
+.nav a:hover{color:var(--mint)}
+@media(max-width:760px){.nav__links{display:none}}
+
+/* ================= buttons ================= */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:14px 24px;border-radius:10px;font-family:var(--disp);font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .18s cubic-bezier(.22,1,.36,1),background .2s,border-color .2s,box-shadow .2s}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn--lime{background:linear-gradient(180deg,#DBFF57 0%,var(--lime) 46%,var(--acid) 100%);color:#0A1200;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 30px -14px rgba(200,243,29,.85)}
+.btn--lime:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 18px 44px -16px rgba(200,243,29,1)}
+.btn--glass{background:var(--glass);color:var(--ink);border-color:rgba(200,243,29,.28);backdrop-filter:blur(var(--blur)) saturate(var(--sat));-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat))}
+.btn--glass:hover{border-color:rgba(200,243,29,.6)}
+.btn--sm{min-height:44px;padding:11px 17px;font-size:14px}
+@media(max-width:600px){.btn--stack{width:100%}}
+
+/* ================= hero ================= */
+.hero{position:relative;z-index:10;padding-block:clamp(34px,7vh,72px) clamp(48px,9vh,96px)}
+.hero__grid{display:grid;gap:clamp(34px,5vw,60px);align-items:center}
+@media(min-width:940px){.hero__grid{grid-template-columns:1.05fr .95fr}}
+.ring{width:54px;height:54px;margin-bottom:22px;transform-origin:center}
+.ring circle{fill:none;stroke-width:2.5;stroke-linecap:round}
+.ring__bg{stroke:rgba(200,243,29,.16)}
+.ring__fg{stroke:var(--lime);filter:drop-shadow(0 0 8px rgba(200,243,29,.7))}
+.hero h1{font-size:clamp(34px,8vw,68px);line-height:1.02;font-weight:600;margin-bottom:20px;max-width:17ch}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{font-size:clamp(15.5px,4vw,18.5px);max-width:46ch;margin:0 0 28px}
+.hero__cta{display:flex;flex-wrap:wrap;gap:11px}
+
+/* tilted glass showcase card */
+.card{position:relative;z-index:10;background:var(--glass);border:1px solid rgba(200,243,29,.20);border-radius:16px;padding:22px;backdrop-filter:blur(var(--blur)) saturate(var(--sat));-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));box-shadow:0 30px 70px -40px #000,inset 0 1px 0 rgba(255,255,255,.08);transform:rotate(-1.6deg)}
+@media(min-width:940px){.card{transform:rotate(-2.4deg) translateY(-6px)}}
+.card__glow{position:absolute;inset:-18% -12%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side at 60% 30%,rgba(200,243,29,.20),rgba(200,243,29,.09) 45%,rgba(200,243,29,0) 78%)}
+.card__top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.card__name{font-family:var(--disp);font-weight:600;color:var(--ink);font-size:16px}
+.card__live{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mint)}
+.card__live i{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px rgba(200,243,29,.9);display:block;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.card__rows{display:grid;gap:1px;background:rgba(200,243,29,.10);border-radius:10px;overflow:hidden}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;background:rgba(10,16,9,.86);padding:12px 14px;font-size:14px}
+.row span{color:var(--dim)}
+.row b{font-family:var(--disp);color:var(--mint);font-weight:600}
+.card__foot{margin-top:14px;padding-top:12px;border-top:1px solid rgba(200,243,29,.12);font-size:12.5px;color:var(--dim)}
+
+/* ================= sections ================= */
+.sec{position:relative;z-index:10;padding-block:clamp(48px,9vh,92px)}
+.sec__k{font-family:var(--disp);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acid);margin-bottom:14px}
+.sec h2{font-size:clamp(24px,5.4vw,40px);line-height:1.08;font-weight:600;margin-bottom:14px;max-width:22ch}
+.sec__p{max-width:54ch;margin:0 0 clamp(26px,4vw,40px);font-size:clamp(15px,3.9vw,17px)}
+
+/* stats / bento */
+.stats{display:grid;gap:clamp(12px,2vw,16px)}
+@media(min-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.stats{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+.stat{contain:paint;background:linear-gradient(180deg,rgba(20,28,18,.90),rgba(14,20,13,.94));border:1px solid rgba(200,243,29,.16);border-radius:14px;padding:clamp(18px,3vw,24px)}
+.stat b{display:block;font-family:var(--disp);font-size:clamp(26px,5.6vw,38px);line-height:1;color:var(--lime);letter-spacing:-.03em;margin-bottom:8px}
+.stat span{font-size:14px;color:var(--body)}
+.stat--wide{grid-column:1/-1}
+@media(min-width:1000px){.stat--wide{grid-column:auto}}
+.pages{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.page-chip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mint);background:rgba(200,243,29,.09);border:1px solid rgba(200,243,29,.20);border-radius:999px;padding:5px 11px}
+.page-chip i{width:5px;height:5px;border-radius:50%;background:var(--acid);display:block}
+
+/* projects */
+.grid{display:grid;gap:clamp(28px,5vw,48px)}
+@media(min-width:820px){.grid{grid-template-columns:1fr 1fr}}
+.proj{contain:paint;position:relative;z-index:10;display:block;background:var(--glass);border:1px solid rgba(200,243,29,.16);border-radius:16px;overflow:hidden;backdrop-filter:blur(var(--blur)) saturate(var(--sat));-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));transition:border-color .25s,transform .35s cubic-bezier(.22,1,.36,1)}
+.proj:hover{border-color:rgba(200,243,29,.45);transform:translateY(-3px)}
+.proj__img{aspect-ratio:16/10;overflow:hidden;background:#0B1209}
+.proj__img img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.proj:hover .proj__img img{transform:scale(1.03)}
+.proj__b{padding:18px 20px 20px}
+.proj__t{font-family:var(--disp);font-size:clamp(17px,4vw,21px);color:var(--ink);margin-bottom:6px}
+.proj__m{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--dim)}
+.proj__go{color:var(--lime);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:600}
+.proj__go svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+/* contact */
+.end{position:relative;z-index:10;padding-block:clamp(56px,10vh,110px);border-top:1px solid rgba(200,243,29,.12);margin-top:clamp(40px,7vh,80px)}
+.end h2{font-size:clamp(28px,6.6vw,52px);line-height:1.04;margin-bottom:18px;max-width:19ch}
+.end p{max-width:44ch;margin:0 0 28px;font-size:clamp(15px,3.9vw,17px)}
+.foot{position:relative;z-index:10;border-top:1px solid rgba(200,243,29,.10);padding-block:24px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:13px;color:var(--dim)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .card{transform:none}
+  .card__live i{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="stream" aria-hidden="true">
+<svg id="streamSvg" viewBox="0 0 1440 4000" preserveAspectRatio="none">
+<defs>
+<linearGradient id="streamGrad" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
+<stop offset=".18" stop-color="#C8F31D" stop-opacity="1"/>
+<stop offset=".82" stop-color="#C8F31D" stop-opacity="1"/>
+<stop offset="1" stop-color="#ECFCCB" stop-opacity=".9"/>
+</linearGradient>
+</defs>
+<path class="track" d="M1160 40 C1160 250 320 340 320 570 C320 810 1150 890 1150 1130 C1150 1370 340 1450 340 1690 C340 1930 1120 2010 1120 2250 C1120 2490 360 2570 360 2810 C360 3050 1090 3130 1090 3370 C1090 3560 800 3660 720 3840"/>
+<path class="glowline" id="streamGlow" d="M1160 40 C1160 250 320 340 320 570 C320 810 1150 890 1150 1130 C1150 1370 340 1450 340 1690 C340 1930 1120 2010 1120 2250 C1120 2490 360 2570 360 2810 C360 3050 1090 3130 1090 3370 C1090 3560 800 3660 720 3840"/>
+<path class="active" id="streamActive" d="M1160 40 C1160 250 320 340 320 570 C320 810 1150 890 1150 1130 C1150 1370 340 1450 340 1690 C340 1930 1120 2010 1120 2250 C1120 2490 360 2570 360 2810 C360 3050 1090 3130 1090 3370 C1090 3560 800 3660 720 3840"/>
+<circle class="hot__halo" id="hotHalo" r="13" cx="0" cy="0"/>
+<circle class="hot" id="hotDot" r="4.5" cx="0" cy="0"/>
+</svg>
+</div>
+
+<header class="hdr"><div class="wrap hdr__in">
+  <a class="mark" href="#top" aria-label="Arsh Studio home"><i></i>ARSH.STUDIO</a>
+  <nav class="nav" aria-label="Main">
+    <span class="nav__links" style="display:contents">
+      <a href="#work">Work</a><a href="#pages">Pages</a><a href="#contact">Contact</a>
+    </span>
+    <a class="btn btn--lime btn--sm" href="https://wa.me/916283970879?text=Hi%20Arshdeep%2C%20I%20want%20a%20page%20for%20my%20business." target="_blank" rel="noopener">Start a page</a>
+  </nav>
+</div></header>
+
+<main id="top">
+
+<section class="hero"><div class="wrap hero__grid">
+  <div>
+    <svg class="ring" id="ring" viewBox="0 0 54 54" aria-hidden="true">
+      <circle class="ring__bg" cx="27" cy="27" r="23"/>
+      <circle class="ring__fg" id="ringFg" cx="27" cy="27" r="23" transform="rotate(-90 27 27)"/>
+    </svg>
+    <h1>Your next customer is awake at <em>eleven</em>.</h1>
+    <p>They open their phone, look for what you sell, and decide in four minutes. I build the one page they land on: rates, hours, photos, and one tap to WhatsApp. Ludhiana.</p>
+    <div class="hero__cta">
+      <a class="btn btn--lime btn--stack" href="#work">See the work</a>
+      <a class="btn btn--glass btn--stack" href="#contact">Start a page</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card__glow"></div>
+    <div class="card__top">
+      <span class="card__name">Arsh Visuals</span>
+      <span class="card__live"><i></i>Live</span>
+    </div>
+    <div class="card__rows">
+      <div class="row"><span>Page</span><b class="num">1 / 1</b></div>
+      <div class="row"><span>Load</span><b class="num">0.9 s</b></div>
+      <div class="row"><span>Weight</span><b class="num">186 KB</b></div>
+      <div class="row"><span>Enquiries</span><b class="num">WhatsApp</b></div>
+    </div>
+    <div class="card__foot">Built and measured before handover.</div>
+  </div>
+</div></section>
+
+<section class="sec" id="pages"><div class="wrap">
+  <p class="sec__k rv">What you get</p>
+  <h2 class="rv">One page. Four jobs. No menu to hunt through.</h2>
+  <p class="sec__p rv">Every block earns its place. If it does not help someone decide, it does not ship.</p>
+  <div class="stats">
+    <div class="stat stat--wide rv">
+      <b class="num">4 pages</b>
+      <span>Home, work, pricing and contact — or one long page that does all four without a single tap.</span>
+      <div class="pages">
+        <span class="page-chip"><i></i>Home</span>
+        <span class="page-chip"><i></i>Work</span>
+        <span class="page-chip"><i></i>Pricing</span>
+        <span class="page-chip"><i></i>Contact</span>
+      </div>
+    </div>
+    <div class="stat rv"><b class="num">7</b><span>Days from your photos to a link you can send.</span></div>
+    <div class="stat rv"><b class="num">0</b><span>Menus to learn. One tap opens WhatsApp.</span></div>
+    <div class="stat rv"><b class="num">100%</b><span>Yours. Domain and hosting in your name.</span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="work"><div class="wrap">
+  <p class="sec__k rv">Selected work</p>
+  <h2 class="rv">Four businesses. Four different pages.</h2>
+  <p class="sec__p rv">Each one starts from that business, not from a template. Independent concepts, built to show the shape.</p>
+  <div class="grid">
+    <a class="proj rv" href="https://arsh34772-lang.github.io/arsh-portfolio/concepts/vakshana-interior.html" target="_blank" rel="noopener">
+      <div class="proj__img"><img src="img/shot-biz.webp" alt="Vakshana Interior concept page" loading="lazy"></div>
+      <div class="proj__b"><div class="proj__t">Vakshana Interior</div>
+      <div class="proj__m"><span>Interior studio · warm neutrals</span><span class="proj__go">View<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div></div>
+    </a>
+    <a class="proj rv" href="https://arsh34772-lang.github.io/arsh-portfolio/concepts/opulent-infra.html" target="_blank" rel="noopener">
+      <div class="proj__img"><img src="img/shot-realty.webp" alt="Opulent Infra concept page" loading="lazy"></div>
+      <div class="proj__b"><div class="proj__t">Opulent Infra</div>
+      <div class="proj__m"><span>Real estate · one enquiry path</span><span class="proj__go">View<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div></div>
+    </a>
+    <a class="proj rv" href="https://arsh-concepts.arsh34772.workers.dev/national-optical.html" target="_blank" rel="noopener">
+      <div class="proj__img"><img src="img/shot-ecom.webp" alt="National Optical catalogue concept" loading="lazy"></div>
+      <div class="proj__b"><div class="proj__t">National Optical</div>
+      <div class="proj__m"><span>Retail catalogue · frames, lenses</span><span class="proj__go">View<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div></div>
+    </a>
+    <a class="proj rv" href="https://arsh34772-lang.github.io/arsh-portfolio/concepts/salon-11.html" target="_blank" rel="noopener">
+      <div class="proj__img"><img src="img/shot-salon.webp" alt="Salon 11 concept page" loading="lazy"></div>
+      <div class="proj__b"><div class="proj__t">Salon 11</div>
+      <div class="proj__m"><span>Salon · price list, booking</span><span class="proj__go">View<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div></div>
+    </a>
+  </div>
+</div></section>
+
+<section class="end" id="contact"><div class="wrap">
+  <h2 class="rv">Send me your shop name and I will show you the page.</h2>
+  <p class="rv">No cost to look. If you like it, we talk about the rest.</p>
+  <div class="hero__cta rv">
+    <a class="btn btn--lime btn--stack" href="https://wa.me/916283970879?text=Hi%20Arshdeep%2C%20my%20shop%20is%20____%20and%20I%20want%20a%20page." target="_blank" rel="noopener">Message me on WhatsApp</a>
+    <a class="btn btn--glass btn--stack" href="tel:+916283970879">Call +91 62839 70879</a>
+  </div>
+</div></section>
+
+</main>
+<footer class="foot"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center">
+  <span>Arsh Studio · Ludhiana, Punjab</span>
+  <a href="https://www.instagram.com/arsh.visuals001" target="_blank" rel="noopener">@arsh.visuals001</a>
+</div></footer>
+<script>
+(function(){
+  var calm = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var streamEl = document.querySelector('.stream');
+  var svg = document.getElementById('streamSvg');
+  var active = document.getElementById('streamActive');
+  var halo = document.getElementById('hotHalo');
+  var dot = document.getElementById('hotDot');
+  var ringFg = document.getElementById('ringFg');
+  var len = 0;
+
+  function measure(){
+    /* the svg covers the whole document, so the path never clips */
+    streamEl.style.height = document.documentElement.scrollHeight + 'px';
+    svg.setAttribute('viewBox', '0 0 1440 ' + Math.max(2000, document.documentElement.scrollHeight));
+    len = active.getTotalLength();
+    active.style.strokeDasharray = len;
+    active.style.strokeDashoffset = calm ? 0 : len;
+    var gl = document.getElementById('streamGlow');
+    if (gl){ gl.style.strokeDasharray = len; gl.style.strokeDashoffset = calm ? 0 : len; }
+    paint();
+  }
+
+  function paint(){
+    if (!len) return;
+    var docH = document.documentElement.scrollHeight;
+    var vh = window.innerHeight;
+    var lead = window.pageYOffset + vh * 0.55;   /* the tip sits 55% down the viewport */
+    var p = Math.min(1, Math.max(0, lead / docH));
+    var off = (len * (1 - p)).toFixed(2);
+    active.style.strokeDashoffset = off;
+    var gl2 = document.getElementById('streamGlow');
+    if (gl2) gl2.style.strokeDashoffset = off;
+    var pt = active.getPointAtLength(p * len);
+    halo.setAttribute('cx', pt.x); halo.setAttribute('cy', pt.y);
+    dot.setAttribute('cx', pt.x);  dot.setAttribute('cy', pt.y);
+    var vis = p > 0.005 && p < 0.999;
+    dot.style.opacity = vis ? 1 : 0;
+    halo.style.opacity = vis ? 1 : 0;
+  }
+
+  var tick = false;
+  function onScroll(){ if (!tick){ tick = true; requestAnimationFrame(function(){ tick = false; paint(); }); } }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll, {passive:true});
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
+  window.addEventListener('load', measure);
+  measure();
+
+  /* entry ring: draws once, then folds away as the page is scrolled */
+  if (ringFg && !calm) {
+    var c = 2 * Math.PI * 23;
+    ringFg.style.strokeDasharray = c;
+    ringFg.style.strokeDashoffset = c;
+    requestAnimationFrame(function(){
+      ringFg.style.transition = 'stroke-dashoffset 1.1s cubic-bezier(.22,1,.36,1)';
+      ringFg.style.strokeDashoffset = 0;
+    });
+    window.addEventListener('scroll', function(){
+      var k = Math.min(1, window.pageYOffset / 220);
+      var ring = document.getElementById('ring');
+      ring.style.transform = 'scale(' + (1 - k * 0.55) + ') rotate(' + (k * 90) + 'deg)';
+      ring.style.opacity = String(1 - k);
+    }, {passive:true});
+  } else if (ringFg) {
+    ringFg.style.strokeDashoffset = 0;
+  }
+
+  /* gentle reveals */
+  if (!calm && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
