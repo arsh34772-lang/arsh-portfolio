@@ -1049,10 +1049,7 @@
   </div>
 
   <!-- Floating WhatsApp Action -->
-  <a href="https://wa.me/918360509070?text=Hi%20Opulent%20Infra%2C%20I%20am%20looking%20for%20a%20property%20in%20Mohali%2FZirakpur." target="_blank" rel="noopener" class="floating-wa">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.943-.708-1.798 0-.855.448-1.276.608-1.45.16-.174.348-.217.464-.217.116 0 .232.001.333.006.107.005.25-.041.391.297.145.348.493 1.203.536 1.29.043.087.072.188.014.304-.058.116-.087.188-.174.29-.087.102-.183.228-.261.306-.087.087-.179.182-.077.339.101.157.452.746.97 1.208.667.593 1.229.777 1.403.864.174.087.275.072.377-.043.101-.116.435-.508.551-.682.116-.174.232-.145.391-.102.16.043 1.015.479 1.189.566.174.087.29.131.333.203.043.072.043.421-.101.826z"/></svg>
-    Chat on WhatsApp
-  </a>
+  
 
   <!-- Footer -->
   <footer>
@@ -1341,6 +1338,11 @@ nav{position:sticky!important;top:0!important;z-index:999!important;display:flex
   border:1px solid rgba(185,168,140,.32);border-radius:2px;padding:5px 9px;line-height:1.2;background:rgba(185,168,140,.05)}
 .hero-sub{font-size:.82rem;color:#B9A88C;letter-spacing:.02em;margin-top:10px;font-style:italic}
 @media (max-width:640px){.hero-tagline span{font-size:.5rem;padding:4px 7px}.hero-sub{font-size:.76rem}}
+
+/* --- fixes: marquee items were being squeezed and collided; text was too small to read --- */
+.marquee-item{flex:0 0 auto!important;white-space:nowrap!important;font-size:.78rem!important;letter-spacing:.08em!important;padding:0 18px!important}
+.marquee-content{gap:0!important;will-change:transform}
+.marquee-wrapper{height:auto!important;min-height:42px!important}
 </style>
 </body>
 </html>
