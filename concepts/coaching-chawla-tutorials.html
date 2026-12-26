@@ -16,7 +16,8 @@ html{overflow-x:clip;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--muted);font-family:var(--sans);font-size:16px;font-weight:400;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 h1,h2,h3{font-family:var(--serif);color:var(--ink);margin:0;font-weight:500;letter-spacing:-.01em;line-height:1.14}
-.wrap{width:100%;max-width:1120px;margin:0 auto;padding-inline:var(--gut)}
+.wrap{width:100%;max-width:1340px;margin:0 auto;padding-inline:var(--gut)}
+@media(min-width:1600px){.wrap{max-width:1520px}}
 .flag{background:transparent;border-bottom:1px solid var(--line);color:var(--muted);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;text-align:center;padding:11px 16px;font-weight:500}
 .hdr{border-bottom:1px solid var(--line)}
 .hdr__in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:20px}
@@ -30,12 +31,21 @@ h1,h2,h3{font-family:var(--serif);color:var(--ink);margin:0;font-weight:500;lett
 .btn--g{border-color:var(--line);color:var(--ink)}
 .btn--g:hover{border-color:var(--acc);color:var(--acc2)}
 .hero{padding-block:clamp(3.6rem,9vw,7rem) clamp(3rem,7vw,5.5rem)}
-.hero h1{font-size:clamp(2.1rem,6.4vw,4.1rem);margin-bottom:1.4rem;max-width:20ch}
-.hero p{font-size:clamp(15.5px,3.8vw,17.5px);max-width:52ch;margin:0 0 2rem;line-height:1.8}
+.hero__grid{display:grid;gap:clamp(2.2rem,4vw,4rem)}
+@media(min-width:1024px){.hero__grid{grid-template-columns:1.12fr .88fr;align-items:center}}
+.panel{border:1px solid var(--line);border-radius:3px;background:var(--card);padding:clamp(24px,2.4vw,34px)}
+.panel__t{font-family:var(--serif);color:var(--ink);font-size:1.35rem;margin-bottom:1.3rem;line-height:1.2}
+.panel__row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:.85rem 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.panel__row:last-of-type{border:0}
+.panel__row span{color:var(--dim);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;flex:none}
+.panel__row b{color:var(--ink);font-weight:600;text-align:right}
+.panel .btn{width:100%;margin-top:1.5rem}
+.hero h1{font-size:clamp(2.1rem,5.4vw,4rem);margin-bottom:1.4rem;max-width:24ch}
+.hero p{font-size:clamp(15.5px,3.8vw,17.5px);max-width:54ch;margin:0 0 2rem;line-height:1.8}
 .cta{display:flex;flex-wrap:wrap;gap:14px}
 .k{font-family:var(--sans);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-bottom:1.1rem}
 .sec{padding:clamp(3.4rem,8vw,6.5rem) 0;border-top:1px solid var(--line)}
-.sec h2{font-size:clamp(1.6rem,4.4vw,2.7rem);margin-bottom:1.1rem;max-width:22ch}
+.sec h2{font-size:clamp(1.6rem,4vw,2.9rem);margin-bottom:1.1rem;max-width:26ch}
 .sec p{max-width:58ch;margin:0 0 1.2rem;line-height:1.85}
 .lead{font-size:clamp(15.5px,3.8vw,17px);color:var(--muted)}
 .cols{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:2px;overflow:hidden;margin-top:2.4rem}
@@ -77,14 +87,24 @@ h1,h2,h3{font-family:var(--serif);color:var(--ink);margin:0;font-weight:500;lett
 </div></header>
 
 <main>
-<section class="hero"><div class="wrap">
-  <p class="k">Civil Lines, Ludhiana</p>
-  <h1>Chawla Tutorials — Tuition built around the student in front of you.</h1>
-  <p class="lead">A coaching centre in Civil Lines. This page answers what a parent asks before they call: what you teach, where you are, when you are open, and how to reach you.</p>
-  <div class="cta">
-    <a class="btn btn--p" href="https://wa.me/919815374498?text=Hi%2C%20I%20saw%20the%20demo%20page%20for%20Chawla Tutorials%20and%20want%20admission%20details." target="_blank" rel="noopener">Admissions open</a>
-    <a class="btn btn--g" href="tel:+919815374498">Call +91 98153 74498</a>
+<section class="hero"><div class="wrap hero__grid">
+  <div>
+    <p class="k">Civil Lines, Ludhiana</p>
+    <h1>Chawla Tutorials — Tuition built around the student in front of you.</h1>
+    <p class="lead">A coaching centre in Civil Lines. This page answers what a parent asks before they call: what you teach, where you are, when you are open, and how to reach you.</p>
+    <div class="cta">
+      <a class="btn btn--p" href="https://wa.me/919815374498?text=Hi%2C%20I%20saw%20the%20demo%20page%20for%20Chawla Tutorials%20and%20want%20admission%20details." target="_blank" rel="noopener">Admissions open</a>
+      <a class="btn btn--g" href="tel:+919815374498">Call +91 98153 74498</a>
+    </div>
   </div>
+  <aside class="panel">
+    <p class="panel__t">At a glance</p>
+    <div class="panel__row"><span>Rating</span><b>4.9 · 158 reviews</b></div>
+    <div class="panel__row"><span>Area</span><b>Civil Lines</b></div>
+    <div class="panel__row"><span>Hours</span><b>Call to confirm timings</b></div>
+    <div class="panel__row"><span>Phone</span><b>+91 98153 74498</b></div>
+    <a class="btn btn--p" href="https://wa.me/919815374498?text=Hi%2C%20I%20want%20admission%20details%20for%20Chawla Tutorials." target="_blank" rel="noopener">Ask on WhatsApp</a>
+  </aside>
 </div></section>
 
 <section class="sec"><div class="wrap">
