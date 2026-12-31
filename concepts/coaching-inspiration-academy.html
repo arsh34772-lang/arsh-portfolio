@@ -67,6 +67,14 @@ h1,h2,h3{font-family:var(--serif);color:var(--ink);margin:0;font-weight:500;lett
 .faq summary::after{content:"+";color:var(--acc);font-family:var(--sans);font-size:1.1rem;flex:none}
 .faq details[open] summary::after{content:"–"}
 .faq p{margin:.8rem 0 0;font-size:14.5px;color:var(--muted);max-width:62ch;line-height:1.8}
+.band{margin:clamp(2rem,4vw,3rem) 0 0;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--card)}
+.band img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;filter:saturate(.93) contrast(1.03)}
+.band figcaption{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);padding:11px 15px;border-top:1px solid var(--line);background:var(--bg2)}
+.about{display:grid;gap:clamp(1.7rem,3.2vw,2.9rem);align-items:center}
+@media(min-width:900px){.about{grid-template-columns:1.08fr .92fr}}
+.about figure{margin:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--card)}
+.about figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;filter:saturate(.93) contrast(1.03)}
+.about figcaption{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);padding:11px 15px;border-top:1px solid var(--line);background:var(--bg2)}
 .note{border-left:2px solid var(--acc);padding:.15rem 0 .15rem 1.15rem;margin-top:1.8rem;font-size:14px;color:var(--muted);line-height:1.8;max-width:60ch}
 .contact{display:grid;gap:2.4rem;margin-top:2.4rem}
 @media(min-width:860px){.contact{grid-template-columns:1fr 1fr;gap:3rem}}
@@ -110,8 +118,13 @@ h1,h2,h3{font-family:var(--serif);color:var(--ink);margin:0;font-weight:500;lett
 <section class="sec"><div class="wrap">
   <p class="k">About</p>
   <h2>What we know about Inspiration Academy</h2>
-  <p>Inspiration Academy is a coaching centre at B1 810/18/0, Gali No. 10, Upkar Nagar, Civil Lines, Ludhiana, Punjab 141001. It holds a 4.8-star rating from 274 Google reviews, and its listed timings are Open till 9:00 PM.</p>
-  <p class="note">Everything on this page comes from the public Google listing. Nothing here is invented — the sections marked below are waiting for the owner's real details.</p>
+  <div class="about">
+    <div>
+      <p>Inspiration Academy is a coaching centre at B1 810/18/0, Gali No. 10, Upkar Nagar, Civil Lines, Ludhiana, Punjab 141001. It holds a 4.8-star rating from 274 Google reviews, and its listed timings are Open till 9:00 PM.</p>
+      <p class="note">Everything on this page comes from the public Google listing. Nothing here is invented — the sections marked below are waiting for the owner's real details.</p>
+    </div>
+    
+  </div>
 </div></section>
 
 <section class="sec" style="background:var(--bg2)"><div class="wrap">
